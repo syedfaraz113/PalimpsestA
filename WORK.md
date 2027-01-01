@@ -30,3 +30,9 @@ Candidate rc-241934 on feature/hearing, inherited tag starter. Use git rev-parse
 ## Private repository
 
 https://github.com/syedfaraz113/PalimpsestA · issue #1 tracks the acceptance checklist. The hosted baseline e85fce6 and local starter have identical tree a93562564b871b85f288f92975edc1faedfe83e9. The bundle preserves the local work commits. GitHub uses its own commit identifiers. The feature branch is feature/hearing. See evidence/release.txt in the Classroom submission for the remote review reference.
+
+## Staging incident and review
+
+[Run 8](https://github.com/syedfaraz113/PalimpsestA/actions/runs/53098690829) passed the critical scanner and staging gates with both replicas active. The health target was met at 76.92 ms read p95, with zero unexpected healthy failures. The deliberate west outage exposed 20 client timeouts starting at request 200 and one other transport failure at 758. The timed-out opening had no matching journal entry, so the client retried its original key and got 201. The other failures were reads. All 100 journal keys reconciled. ReplicaLost fired and a deliberately broken image was replaced with the prior image, verifying the original publication. The staged image ID was sha256:e83a46c87f3133b269e002228d974c1975e1c6a99da3286596ace9ca3b15c2a1.
+
+The timing suggested long connection attempts and independent worker failure counters. Shorten the connect timeout to 500 ms, share upstream state, suspend a failed destination after the first error and allow at most two upstream attempts. Do not enable replay of already transmitted non-idempotent requests. Allow one second for graceful reload before measuring recovered traffic. Re-run the same exercise and compare raw request results. This is a controlled mitigation, not proof of the exact network cause. The classroom package records the repeat in evidence/release.txt.

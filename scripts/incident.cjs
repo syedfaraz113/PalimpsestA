@@ -20,6 +20,7 @@ async function change(up) {
   } else {
     docker("up", "-d", "--no-build", "--wait", "west");
     docker("exec", "-T", "edge", "nginx", "-s", "reload");
+    await new Promise((resolve) => setTimeout(resolve, 1000));
   }
 }
 async function main() {
