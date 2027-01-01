@@ -1,0 +1,3 @@
+PASS curator opens and authorises desk-1798785293630
+PASS mobile examiner and cross-session polling
+PASS historian publishes, freezes v1, compares, checks and signs out

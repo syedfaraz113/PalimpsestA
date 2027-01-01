@@ -1,0 +1,103 @@
+{
+  "toleranceUsed": 1e-9,
+  "syntheticVerifications": [
+    {
+      "seed": 42,
+      "arrangements": 8,
+      "dpRecommended": "S4",
+      "bfRecommended": "S4",
+      "allFirstDecisionsMatch": true,
+      "dpStates": 34,
+      "dpMs": 1.902,
+      "bfNodesVisited": 54,
+      "bfMs": 1.747,
+      "optimalValues": {
+        "worst": 4,
+        "expected": 0.6400000000000001,
+        "expectedCost": 3
+      },
+      "cheapestLegalValues": {
+        "first": "S1",
+        "worst": 16,
+        "expected": 6.4,
+        "expectedCost": 1.9999999999999998
+      }
+    },
+    {
+      "seed": 101,
+      "arrangements": 8,
+      "dpRecommended": "S4",
+      "bfRecommended": "S4",
+      "allFirstDecisionsMatch": true,
+      "dpStates": 34,
+      "dpMs": 1.46,
+      "bfNodesVisited": 54,
+      "bfMs": 0.054,
+      "optimalValues": {
+        "worst": 4,
+        "expected": 0.6400000000000001,
+        "expectedCost": 3
+      },
+      "cheapestLegalValues": {
+        "first": "S1",
+        "worst": 16,
+        "expected": 6.4,
+        "expectedCost": 1.9999999999999998
+      }
+    },
+    {
+      "seed": 2027,
+      "arrangements": 8,
+      "dpRecommended": "S4",
+      "bfRecommended": "S4",
+      "allFirstDecisionsMatch": true,
+      "dpStates": 34,
+      "dpMs": 0.635,
+      "bfNodesVisited": 54,
+      "bfMs": 0.411,
+      "optimalValues": {
+        "worst": 4,
+        "expected": 0.6400000000000001,
+        "expectedCost": 3
+      },
+      "cheapestLegalValues": {
+        "first": "S1",
+        "worst": 16,
+        "expected": 6.4,
+        "expectedCost": 1.9999999999999998
+      }
+    }
+  ],
+  "floodPolicyComparison": {
+    "arrangements": 32,
+    "optimalFirst": "T6",
+    "optimalValues": {
+      "worst": 6,
+      "expected": 0.3840000000000001,
+      "expectedCost": 3.4699999999999998
+    },
+    "dpStates": 1173,
+    "dpRuntimeMs": 22.211,
+    "cheapestLegal": {
+      "first": "T3",
+      "worst": 36,
+      "expected": 10.879600000000003,
+      "expectedCost": 4
+    }
+  },
+  "sharedPatchCase": {
+    "scenario": "Synthetic-42 (S1: upper(Q) on patch P1 vs S2: same(Q,N) on shared patch P1, plus S4 on P2,P3)",
+    "explanation": "Both S1 and S2 cost 1 and remove the exact same immediate count of 4 out of 8 arrangements, while sharing patch P1. Selecting S1 (as cheapest-legal tie-breaking does) permanently consumes P1 without separating denials from affirmations, leaving worst=16 pairs and expected=6.40 pairs. By contrast, preserving P1 (or using S4 first to avoid wasting P1 under blank risk, then following up with S2 on P1) achieves worst=4 pairs and expected=0.64 pairs — a 10x reduction in expected dispute.",
+    "optimal": {
+      "worst": 4,
+      "expected": 0.6400000000000001,
+      "expectedCost": 3
+    },
+    "cheapestLegal": {
+      "first": "S1",
+      "worst": 16,
+      "expected": 6.4,
+      "expectedCost": 1.9999999999999998
+    }
+  }
+}

@@ -1,0 +1,2817 @@
+{
+  "revision": "15d15481b6d9e2a6c913c2af9a3189e9d17dfc8ac5785734ed8bbe560d99f052",
+  "control": {
+    "choices": [
+      {
+        "id": "L1",
+        "cost": 1.4,
+        "worst": 0,
+        "mean": 0
+      },
+      {
+        "id": "L2",
+        "cost": 2.16,
+        "worst": 0,
+        "mean": 0
+      },
+      {
+        "id": "L3",
+        "cost": 2.16,
+        "worst": 0,
+        "mean": 0
+      },
+      {
+        "id": "L4",
+        "cost": 2.8,
+        "worst": 1,
+        "mean": 0.12800000000000003
+      },
+      {
+        "id": "STOP",
+        "worst": 4,
+        "mean": 4,
+        "cost": 0
+      }
+    ],
+    "states": 91,
+    "ms": 30.681632999999977
+  },
+  "ms": 51.240095999999994,
+  "states": 91,
+  "cheap": {
+    "id": "L1",
+    "price": 1,
+    "cost": 1.4,
+    "patches": [
+      "N1"
+    ],
+    "worst": 0,
+    "expected": 0,
+    "mean": 0,
+    "expectedCost": 1.4,
+    "branches": [
+      {
+        "answer": "yes",
+        "probability": 0.4,
+        "size": 2,
+        "pairs": 0,
+        "nextBudget": 2,
+        "blankRemaining": true,
+        "worst": 0,
+        "expected": 0,
+        "expectedCost": 0,
+        "recommendedNext": "STOP"
+      },
+      {
+        "answer": "no",
+        "probability": 0.4,
+        "size": 2,
+        "pairs": 0,
+        "nextBudget": 2,
+        "blankRemaining": true,
+        "worst": 0,
+        "expected": 0,
+        "expectedCost": 0,
+        "recommendedNext": "STOP"
+      },
+      {
+        "answer": "blank",
+        "probability": 0.2,
+        "size": 4,
+        "pairs": 4,
+        "nextBudget": 2,
+        "blankRemaining": false,
+        "worst": 0,
+        "expected": 0,
+        "expectedCost": 2,
+        "recommendedNext": "L2"
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "state": {
+        "phase": "Study",
+        "version": 1,
+        "pending": "",
+        "budget": 3,
+        "readings": [],
+        "revisions": []
+      },
+      "patches": [
+        "D2",
+        "H1",
+        "N1",
+        "Q1"
+      ],
+      "finding": {
+        "folio": null,
+        "version": null,
+        "collectionName": "The Ash Copy",
+        "collectionRevision": "ash-74353dfded91",
+        "allowanceUsed": 0,
+        "modelVersion": "seam-2",
+        "verdict": "Disputed",
+        "negative": 2,
+        "positive": 2,
+        "pairs": 4,
+        "total": 4,
+        "distinctTranscriptions": 2,
+        "transcriptions": 2,
+        "core": null,
+        "repair": null,
+        "checks": [],
+        "label": "In The Ash Copy, the surviving evidence remains disputed: 2 legal reconstructions place the negation with Queen Saira and 2 place it with the warden. No categorical inscription can be defended from the texts alone, and neither textual reading constitutes a historical verdict on the queen's conduct.",
+        "confidence": 0.5379037738689313,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "weight": 0.3179389591969313,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "weight": 0.27313136721130493,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          },
+          {
+            "key": "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "score": -1.1195372649150803,
+            "weight": 0.21996481467199996,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          },
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.271443799036905,
+            "weight": 0.18896485891976378,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          }
+        ],
+        "contrast": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+        "strongestDenial": {
+          "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+          "score": -0.7511454530235698,
+          "lines": [
+            "At dawn, the queen did not order the gates opened.",
+            "At dusk, the warden did indeed order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "strongestAffirmation": {
+          "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+          "score": -0.9030519871453945,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "comparison": {
+          "firstKey": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+          "secondKey": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+          "scoreDiff": 0.15190653412182464,
+          "changedPositions": [
+            {
+              "row": "Dawn",
+              "col": 3,
+              "first": "N+",
+              "second": "I+",
+              "firstWords": "not",
+              "secondWords": "indeed"
+            },
+            {
+              "row": "Dawn",
+              "col": 4,
+              "first": "P+",
+              "second": "O+",
+              "firstWords": "order",
+              "secondWords": "order"
+            },
+            {
+              "row": "Dawn",
+              "col": 5,
+              "first": "G+",
+              "second": "H+",
+              "firstWords": "the gates opened.",
+              "secondWords": "the gates opened."
+            },
+            {
+              "row": "Dusk",
+              "col": 3,
+              "first": "I+",
+              "second": "N+",
+              "firstWords": "indeed",
+              "secondWords": "not"
+            },
+            {
+              "row": "Dusk",
+              "col": 4,
+              "first": "O+",
+              "second": "P+",
+              "firstWords": "order",
+              "secondWords": "order"
+            },
+            {
+              "row": "Dusk",
+              "col": 5,
+              "first": "H+",
+              "second": "G+",
+              "firstWords": "the gates opened.",
+              "secondWords": "the gates opened."
+            }
+          ],
+          "constrainingCards": [
+            {
+              "box": "Salt",
+              "yes": true,
+              "kind": "same",
+              "a": "G",
+              "b": "P"
+            }
+          ],
+          "constrainingReadings": [],
+          "seamDifferences": [
+            {
+              "index": 7,
+              "row": "Dusk",
+              "firstSeam": "D->I",
+              "secondSeam": "D->N",
+              "firstLogP": -0.020600415672213455,
+              "secondLogP": -0.1465505890370853,
+              "logPDiff": 0.12595017336487183
+            },
+            {
+              "index": 4,
+              "row": "Dawn",
+              "firstSeam": "P->G",
+              "secondSeam": "O->H",
+              "firstLogP": -0.02552260180759634,
+              "secondLogP": -0.07472942602110022,
+              "logPDiff": 0.04920682421350388
+            },
+            {
+              "index": 9,
+              "row": "Dusk",
+              "firstSeam": "O->H",
+              "secondSeam": "P->G",
+              "firstLogP": -0.07472942602110022,
+              "secondLogP": -0.02552260180759634,
+              "logPDiff": -0.04920682421350388
+            },
+            {
+              "index": 2,
+              "row": "Dawn",
+              "firstSeam": "E->N",
+              "secondSeam": "E->I",
+              "firstLogP": -0.034809450062309115,
+              "secondLogP": -0.06076581081926209,
+              "logPDiff": 0.025956360756952977
+            },
+            {
+              "index": 3,
+              "row": "Dawn",
+              "firstSeam": "N->P",
+              "secondSeam": "I->O",
+              "firstLogP": -0.041279374299875424,
+              "secondLogP": -0.02922946059740215,
+              "logPDiff": -0.012049913702473273
+            },
+            {
+              "index": 8,
+              "row": "Dusk",
+              "firstSeam": "I->O",
+              "secondSeam": "N->P",
+              "firstLogP": -0.02922946059740215,
+              "secondLogP": -0.041279374299875424,
+              "logPDiff": 0.012049913702473273
+            },
+            {
+              "index": 0,
+              "row": "Dawn",
+              "firstSeam": "A->Q",
+              "secondSeam": "A->Q",
+              "firstLogP": -0.02169788549847174,
+              "secondLogP": -0.02169788549847174,
+              "logPDiff": 0
+            },
+            {
+              "index": 1,
+              "row": "Dawn",
+              "firstSeam": "Q->E",
+              "secondSeam": "Q->E",
+              "firstLogP": -0.16457408248213035,
+              "secondLogP": -0.16457408248213035,
+              "logPDiff": 0
+            },
+            {
+              "index": 5,
+              "row": "Dusk",
+              "firstSeam": "B->W",
+              "secondSeam": "B->W",
+              "firstLogP": -0.030388602280581625,
+              "secondLogP": -0.030388602280581625,
+              "logPDiff": 0
+            },
+            {
+              "index": 6,
+              "row": "Dusk",
+              "firstSeam": "W->D",
+              "secondSeam": "W->D",
+              "firstLogP": -0.30831415430188935,
+              "secondLogP": -0.30831415430188935,
+              "logPDiff": 0
+            }
+          ]
+        },
+        "explanation": {
+          "kind": "disputed",
+          "minimalSubset": null,
+          "note": "Both readings still survive; no subset of current readings forces a decisive finding."
+        },
+        "proof": null,
+        "museumLabel": "In The Ash Copy, the surviving evidence remains disputed: 2 legal reconstructions place the negation with Queen Saira and 2 place it with the warden. No categorical inscription can be defended from the texts alone, and neither textual reading constitutes a historical verdict on the queen's conduct."
+      },
+      "witnesses": [
+        {
+          "idx": 3,
+          "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+          "names": [
+            [
+              "A+",
+              "Q+",
+              "E+",
+              "N+",
+              "P+",
+              "G+"
+            ],
+            [
+              "B+",
+              "W+",
+              "D+",
+              "I+",
+              "O+",
+              "H+"
+            ]
+          ],
+          "denied": true,
+          "disputedBoxes": [],
+          "rejected": [],
+          "boxes": {},
+          "disagreedByBox": {},
+          "score": -0.7511454530235698,
+          "constantScore": -8.294336877808885,
+          "seams": [
+            {
+              "from": "A",
+              "to": "Q",
+              "ink": 92,
+              "fibres": 93,
+              "gap": 1,
+              "p": 0.9785358202602382,
+              "logP": -0.02169788549847174
+            },
+            {
+              "from": "Q",
+              "to": "E",
+              "ink": 63,
+              "fibres": 87,
+              "gap": 9,
+              "p": 0.8482549137870871,
+              "logP": -0.16457408248213035
+            },
+            {
+              "from": "E",
+              "to": "N",
+              "ink": 95,
+              "fibres": 78,
+              "gap": 2,
+              "p": 0.9657894298408,
+              "logP": -0.034809450062309115
+            },
+            {
+              "from": "N",
+              "to": "P",
+              "ink": 88,
+              "fibres": 92,
+              "gap": 6,
+              "p": 0.9595610158104633,
+              "logP": -0.041279374299875424
+            },
+            {
+              "from": "P",
+              "to": "G",
+              "ink": 99,
+              "fibres": 88,
+              "gap": 4,
+              "p": 0.9748003464668792,
+              "logP": -0.02552260180759634
+            },
+            {
+              "from": "B",
+              "to": "W",
+              "ink": 97,
+              "fibres": 77,
+              "gap": 1,
+              "p": 0.970068489465831,
+              "logP": -0.030388602280581625
+            },
+            {
+              "from": "W",
+              "to": "D",
+              "ink": 62,
+              "fibres": 62,
+              "gap": 7,
+              "p": 0.7346844774620658,
+              "logP": -0.30831415430188935
+            },
+            {
+              "from": "D",
+              "to": "I",
+              "ink": 95,
+              "fibres": 91,
+              "gap": 1,
+              "p": 0.9796103233063745,
+              "logP": -0.020600415672213455
+            },
+            {
+              "from": "I",
+              "to": "O",
+              "ink": 87,
+              "fibres": 90,
+              "gap": 1,
+              "p": 0.9711935882359765,
+              "logP": -0.02922946059740215
+            },
+            {
+              "from": "O",
+              "to": "H",
+              "ink": 73,
+              "fibres": 89,
+              "gap": 5,
+              "p": 0.9279945435382896,
+              "logP": -0.07472942602110022
+            }
+          ],
+          "lines": [
+            "At dawn, the queen did not order the gates opened.",
+            "At dusk, the warden did indeed order the gates opened."
+          ],
+          "transcriptionKey": "At dawn, the queen did not order the gates opened.\nAt dusk, the warden did indeed order the gates opened.",
+          "answers": {
+            "L1": "no",
+            "L2": "no",
+            "L3": "yes",
+            "L4": "no"
+          }
+        },
+        {
+          "idx": 5,
+          "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+          "names": [
+            [
+              "A+",
+              "Q+",
+              "E+",
+              "I+",
+              "O+",
+              "H+"
+            ],
+            [
+              "B+",
+              "W+",
+              "D+",
+              "N+",
+              "P+",
+              "G+"
+            ]
+          ],
+          "denied": false,
+          "disputedBoxes": [],
+          "rejected": [],
+          "boxes": {},
+          "disagreedByBox": {},
+          "score": -0.9030519871453945,
+          "constantScore": -8.294336877808885,
+          "seams": [
+            {
+              "from": "A",
+              "to": "Q",
+              "ink": 92,
+              "fibres": 93,
+              "gap": 1,
+              "p": 0.9785358202602382,
+              "logP": -0.02169788549847174
+            },
+            {
+              "from": "Q",
+              "to": "E",
+              "ink": 63,
+              "fibres": 87,
+              "gap": 9,
+              "p": 0.8482549137870871,
+              "logP": -0.16457408248213035
+            },
+            {
+              "from": "E",
+              "to": "I",
+              "ink": 74,
+              "fibres": 86,
+              "gap": 2,
+              "p": 0.9410435962012903,
+              "logP": -0.06076581081926209
+            },
+            {
+              "from": "I",
+              "to": "O",
+              "ink": 87,
+              "fibres": 90,
+              "gap": 1,
+              "p": 0.9711935882359765,
+              "logP": -0.02922946059740215
+            },
+            {
+              "from": "O",
+              "to": "H",
+              "ink": 73,
+              "fibres": 89,
+              "gap": 5,
+              "p": 0.9279945435382896,
+              "logP": -0.07472942602110022
+            },
+            {
+              "from": "B",
+              "to": "W",
+              "ink": 97,
+              "fibres": 77,
+              "gap": 1,
+              "p": 0.970068489465831,
+              "logP": -0.030388602280581625
+            },
+            {
+              "from": "W",
+              "to": "D",
+              "ink": 62,
+              "fibres": 62,
+              "gap": 7,
+              "p": 0.7346844774620658,
+              "logP": -0.30831415430188935
+            },
+            {
+              "from": "D",
+              "to": "N",
+              "ink": 84,
+              "fibres": 55,
+              "gap": 5,
+              "p": 0.8636820383868844,
+              "logP": -0.1465505890370853
+            },
+            {
+              "from": "N",
+              "to": "P",
+              "ink": 88,
+              "fibres": 92,
+              "gap": 6,
+              "p": 0.9595610158104633,
+              "logP": -0.041279374299875424
+            },
+            {
+              "from": "P",
+              "to": "G",
+              "ink": 99,
+              "fibres": 88,
+              "gap": 4,
+              "p": 0.9748003464668792,
+              "logP": -0.02552260180759634
+            }
+          ],
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "transcriptionKey": "At dawn, the queen did indeed order the gates opened.\nAt dusk, the warden did not order the gates opened.",
+          "answers": {
+            "L1": "yes",
+            "L2": "no",
+            "L3": "no",
+            "L4": "no"
+          }
+        }
+      ],
+      "constant": {
+        "top": {
+          "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+          "score": -8.294336877808885,
+          "weight": 0.25,
+          "denied": false,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "denialWeight": 0.5
+      },
+      "blank": [],
+      "policy": {
+        "suspended": false,
+        "recommended": {
+          "id": "L1",
+          "price": 1,
+          "cost": 1,
+          "patches": [
+            "N1"
+          ],
+          "worst": 0,
+          "expected": 0,
+          "mean": 0,
+          "expectedCost": 1.4,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 2,
+              "pairs": 0,
+              "nextBudget": 2,
+              "blankRemaining": true,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 0,
+              "recommendedNext": "STOP"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 2,
+              "pairs": 0,
+              "nextBudget": 2,
+              "blankRemaining": true,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 0,
+              "recommendedNext": "STOP"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 4,
+              "pairs": 4,
+              "nextBudget": 2,
+              "blankRemaining": false,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 2,
+              "recommendedNext": "L2"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "id": "L1",
+            "price": 1,
+            "cost": 1.4,
+            "patches": [
+              "N1"
+            ],
+            "worst": 0,
+            "expected": 0,
+            "mean": 0,
+            "expectedCost": 1.4,
+            "branches": [
+              {
+                "answer": "yes",
+                "probability": 0.4,
+                "size": 2,
+                "pairs": 0,
+                "nextBudget": 2,
+                "blankRemaining": true,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 0,
+                "recommendedNext": "STOP"
+              },
+              {
+                "answer": "no",
+                "probability": 0.4,
+                "size": 2,
+                "pairs": 0,
+                "nextBudget": 2,
+                "blankRemaining": true,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 0,
+                "recommendedNext": "STOP"
+              },
+              {
+                "answer": "blank",
+                "probability": 0.2,
+                "size": 4,
+                "pairs": 4,
+                "nextBudget": 2,
+                "blankRemaining": false,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 2,
+                "recommendedNext": "L2"
+              }
+            ]
+          },
+          {
+            "id": "L2",
+            "price": 1,
+            "cost": 2.16,
+            "patches": [
+              "H1"
+            ],
+            "worst": 0,
+            "expected": 0,
+            "mean": 0,
+            "expectedCost": 2.16,
+            "branches": [
+              {
+                "answer": "yes",
+                "probability": 0.4,
+                "size": 2,
+                "pairs": 1,
+                "nextBudget": 2,
+                "blankRemaining": true,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 1.2,
+                "recommendedNext": "L1"
+              },
+              {
+                "answer": "no",
+                "probability": 0.4,
+                "size": 2,
+                "pairs": 1,
+                "nextBudget": 2,
+                "blankRemaining": true,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 1.2,
+                "recommendedNext": "L1"
+              },
+              {
+                "answer": "blank",
+                "probability": 0.2,
+                "size": 4,
+                "pairs": 4,
+                "nextBudget": 2,
+                "blankRemaining": false,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 1,
+                "recommendedNext": "L1"
+              }
+            ]
+          },
+          {
+            "id": "L3",
+            "price": 1,
+            "cost": 2.16,
+            "patches": [
+              "Q1"
+            ],
+            "worst": 0,
+            "expected": 0,
+            "mean": 0,
+            "expectedCost": 2.16,
+            "branches": [
+              {
+                "answer": "yes",
+                "probability": 0.4,
+                "size": 2,
+                "pairs": 1,
+                "nextBudget": 2,
+                "blankRemaining": true,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 1.2,
+                "recommendedNext": "L1"
+              },
+              {
+                "answer": "no",
+                "probability": 0.4,
+                "size": 2,
+                "pairs": 1,
+                "nextBudget": 2,
+                "blankRemaining": true,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 1.2,
+                "recommendedNext": "L1"
+              },
+              {
+                "answer": "blank",
+                "probability": 0.2,
+                "size": 4,
+                "pairs": 4,
+                "nextBudget": 2,
+                "blankRemaining": false,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 1,
+                "recommendedNext": "L1"
+              }
+            ]
+          },
+          {
+            "id": "L4",
+            "price": 1,
+            "cost": 2.8,
+            "patches": [
+              "D2"
+            ],
+            "worst": 1,
+            "expected": 0.12800000000000003,
+            "mean": 0.12800000000000003,
+            "expectedCost": 2.8,
+            "branches": [
+              {
+                "answer": "no",
+                "probability": 0.8,
+                "size": 4,
+                "pairs": 4,
+                "nextBudget": 2,
+                "blankRemaining": true,
+                "worst": 1,
+                "expected": 0.16000000000000003,
+                "expectedCost": 2,
+                "recommendedNext": "L2"
+              },
+              {
+                "answer": "blank",
+                "probability": 0.2,
+                "size": 4,
+                "pairs": 4,
+                "nextBudget": 2,
+                "blankRemaining": false,
+                "worst": 0,
+                "expected": 0,
+                "expectedCost": 1,
+                "recommendedNext": "L1"
+              }
+            ]
+          },
+          {
+            "id": "STOP",
+            "price": 0,
+            "cost": 0,
+            "patches": [],
+            "worst": 4,
+            "expected": 4,
+            "mean": 4,
+            "expectedCost": 0,
+            "branches": []
+          }
+        ],
+        "states": 91,
+        "runtimeMs": 1.457,
+        "blankRemaining": true,
+        "budget": 3,
+        "patches": {
+          "all": [
+            "D2",
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "consumed": [],
+          "available": [
+            "D2",
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "blankUsed": false
+        },
+        "preferred": "L1"
+      }
+    },
+    {
+      "state": {
+        "phase": "Study",
+        "version": 3,
+        "pending": "",
+        "budget": 2,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          }
+        ],
+        "revisions": []
+      },
+      "patches": [
+        "D2",
+        "H1",
+        "Q1"
+      ],
+      "finding": {
+        "folio": null,
+        "version": null,
+        "collectionName": "The Ash Copy",
+        "collectionRevision": "ash-74353dfded91",
+        "allowanceUsed": 0,
+        "modelVersion": "seam-2",
+        "verdict": "Affirmed",
+        "negative": 0,
+        "positive": 2,
+        "pairs": 0,
+        "total": 2,
+        "distinctTranscriptions": 1,
+        "transcriptions": 1,
+        "core": [
+          "L1"
+        ],
+        "repair": null,
+        "checks": [
+          {
+            "ids": [],
+            "total": 4,
+            "negative": 2,
+            "positive": 2,
+            "pairs": 4
+          },
+          {
+            "ids": [
+              "L1"
+            ],
+            "total": 2,
+            "negative": 0,
+            "positive": 2,
+            "pairs": 0
+          }
+        ],
+        "label": "In The Ash Copy, all 2 surviving physical reconstructions separate Queen Saira's fragment from the negation, reading that the queen ordered the gates opened. This textual finding is established by L1 (yes, rev 1). It reports only what the surviving depositions state, not a historical verdict on the queen's actual conduct.",
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "weight": 0.5910703264082362,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          },
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.271443799036905,
+            "weight": 0.40892967359176374,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          }
+        ],
+        "contrast": null,
+        "strongestDenial": null,
+        "strongestAffirmation": {
+          "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+          "score": -0.9030519871453945,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "comparison": null,
+        "explanation": {
+          "kind": "decisive",
+          "verdict": "Affirmed",
+          "minimalSubset": [
+            "L1"
+          ],
+          "minimalReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            }
+          ],
+          "size": 1,
+          "minimalityEvidence": {
+            "exhaustiveSmallerSubsetsChecked": 1,
+            "noSmallerSubsetSufficient": true,
+            "counterexamplesOfSizeMinusOne": [
+              {
+                "subset": [],
+                "verdict": "Disputed",
+                "total": 4
+              }
+            ]
+          }
+        },
+        "proof": {
+          "claim": "Affirmed",
+          "oppositeClaim": "Q and N share a row (Denial)",
+          "oppositeAdmissibleCount": 0,
+          "supportingArrangement": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+          "supportingLines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "supportingDisputedBoxes": [],
+          "totalPhysicalArrangementsChecked": 32,
+          "baseAdmissibleWithLegacyAllowance": 4,
+          "activeNonBlankReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            }
+          ],
+          "minimalExplanation": [
+            "L1"
+          ],
+          "collectionRevision": "ash-74353dfded91",
+          "modelVersion": "seam-2",
+          "independentCheckCommand": "node scripts/verify-proof.cjs <exported-package.json>"
+        },
+        "museumLabel": "In The Ash Copy, all 2 surviving physical reconstructions separate Queen Saira's fragment from the negation, reading that the queen ordered the gates opened. This textual finding is established by L1 (yes, rev 1). It reports only what the surviving depositions state, not a historical verdict on the queen's actual conduct."
+      },
+      "witnesses": [
+        {
+          "idx": 5,
+          "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+          "names": [
+            [
+              "A+",
+              "Q+",
+              "E+",
+              "I+",
+              "O+",
+              "H+"
+            ],
+            [
+              "B+",
+              "W+",
+              "D+",
+              "N+",
+              "P+",
+              "G+"
+            ]
+          ],
+          "denied": false,
+          "disputedBoxes": [],
+          "rejected": [],
+          "boxes": {},
+          "disagreedByBox": {},
+          "score": -0.9030519871453945,
+          "constantScore": -8.294336877808885,
+          "seams": [
+            {
+              "from": "A",
+              "to": "Q",
+              "ink": 92,
+              "fibres": 93,
+              "gap": 1,
+              "p": 0.9785358202602382,
+              "logP": -0.02169788549847174
+            },
+            {
+              "from": "Q",
+              "to": "E",
+              "ink": 63,
+              "fibres": 87,
+              "gap": 9,
+              "p": 0.8482549137870871,
+              "logP": -0.16457408248213035
+            },
+            {
+              "from": "E",
+              "to": "I",
+              "ink": 74,
+              "fibres": 86,
+              "gap": 2,
+              "p": 0.9410435962012903,
+              "logP": -0.06076581081926209
+            },
+            {
+              "from": "I",
+              "to": "O",
+              "ink": 87,
+              "fibres": 90,
+              "gap": 1,
+              "p": 0.9711935882359765,
+              "logP": -0.02922946059740215
+            },
+            {
+              "from": "O",
+              "to": "H",
+              "ink": 73,
+              "fibres": 89,
+              "gap": 5,
+              "p": 0.9279945435382896,
+              "logP": -0.07472942602110022
+            },
+            {
+              "from": "B",
+              "to": "W",
+              "ink": 97,
+              "fibres": 77,
+              "gap": 1,
+              "p": 0.970068489465831,
+              "logP": -0.030388602280581625
+            },
+            {
+              "from": "W",
+              "to": "D",
+              "ink": 62,
+              "fibres": 62,
+              "gap": 7,
+              "p": 0.7346844774620658,
+              "logP": -0.30831415430188935
+            },
+            {
+              "from": "D",
+              "to": "N",
+              "ink": 84,
+              "fibres": 55,
+              "gap": 5,
+              "p": 0.8636820383868844,
+              "logP": -0.1465505890370853
+            },
+            {
+              "from": "N",
+              "to": "P",
+              "ink": 88,
+              "fibres": 92,
+              "gap": 6,
+              "p": 0.9595610158104633,
+              "logP": -0.041279374299875424
+            },
+            {
+              "from": "P",
+              "to": "G",
+              "ink": 99,
+              "fibres": 88,
+              "gap": 4,
+              "p": 0.9748003464668792,
+              "logP": -0.02552260180759634
+            }
+          ],
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "transcriptionKey": "At dawn, the queen did indeed order the gates opened.\nAt dusk, the warden did not order the gates opened.",
+          "answers": {
+            "L1": "yes",
+            "L2": "no",
+            "L3": "no",
+            "L4": "no"
+          }
+        }
+      ],
+      "constant": {
+        "top": {
+          "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+          "score": -8.294336877808885,
+          "weight": 0.5,
+          "denied": false,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "denialWeight": 0
+      },
+      "blank": [
+        {
+          "instead": "L1",
+          "total": 4,
+          "verdict": "Disputed",
+          "preferred": "L2"
+        }
+      ],
+      "policy": {
+        "suspended": false,
+        "recommended": {
+          "id": "STOP",
+          "price": 0,
+          "cost": 0,
+          "patches": [],
+          "worst": 0,
+          "expected": 0,
+          "mean": 0,
+          "expectedCost": 0,
+          "branches": []
+        },
+        "choices": [
+          {
+            "id": "STOP",
+            "price": 0,
+            "cost": 0,
+            "patches": [],
+            "worst": 0,
+            "expected": 0,
+            "mean": 0,
+            "expectedCost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "runtimeMs": 0.128,
+        "blankRemaining": true,
+        "budget": 2,
+        "patches": {
+          "all": [
+            "D2",
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "consumed": [
+            "N1"
+          ],
+          "available": [
+            "D2",
+            "H1",
+            "Q1"
+          ],
+          "blankUsed": false
+        },
+        "preferred": "STOP"
+      }
+    },
+    {
+      "state": {
+        "phase": "Study",
+        "version": 5,
+        "pending": "",
+        "budget": 1,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          }
+        ],
+        "revisions": []
+      },
+      "patches": [
+        "D2",
+        "Q1"
+      ],
+      "finding": {
+        "folio": null,
+        "version": null,
+        "collectionName": "The Ash Copy",
+        "collectionRevision": "ash-74353dfded91",
+        "allowanceUsed": 0,
+        "modelVersion": "seam-2",
+        "verdict": "Affirmed",
+        "negative": 0,
+        "positive": 1,
+        "pairs": 0,
+        "total": 1,
+        "distinctTranscriptions": 1,
+        "transcriptions": 1,
+        "core": [
+          "L1"
+        ],
+        "repair": null,
+        "checks": [
+          {
+            "ids": [],
+            "total": 4,
+            "negative": 2,
+            "positive": 2,
+            "pairs": 4
+          },
+          {
+            "ids": [
+              "L1"
+            ],
+            "total": 2,
+            "negative": 0,
+            "positive": 2,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L2"
+            ],
+            "total": 2,
+            "negative": 1,
+            "positive": 1,
+            "pairs": 1
+          },
+          {
+            "ids": [
+              "L1",
+              "L2"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          }
+        ],
+        "label": "In The Ash Copy, all 1 surviving physical reconstructions separate Queen Saira's fragment from the negation, reading that the queen ordered the gates opened. This textual finding is established by L1 (yes, rev 1). It reports only what the surviving depositions state, not a historical verdict on the queen's actual conduct.",
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.271443799036905,
+            "weight": 1,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          }
+        ],
+        "contrast": null,
+        "strongestDenial": null,
+        "strongestAffirmation": {
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "score": -1.271443799036905,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "comparison": null,
+        "explanation": {
+          "kind": "decisive",
+          "verdict": "Affirmed",
+          "minimalSubset": [
+            "L1"
+          ],
+          "minimalReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            }
+          ],
+          "size": 1,
+          "minimalityEvidence": {
+            "exhaustiveSmallerSubsetsChecked": 1,
+            "noSmallerSubsetSufficient": true,
+            "counterexamplesOfSizeMinusOne": [
+              {
+                "subset": [],
+                "verdict": "Disputed",
+                "total": 4
+              }
+            ]
+          }
+        },
+        "proof": {
+          "claim": "Affirmed",
+          "oppositeClaim": "Q and N share a row (Denial)",
+          "oppositeAdmissibleCount": 0,
+          "supportingArrangement": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "supportingLines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "supportingDisputedBoxes": [],
+          "totalPhysicalArrangementsChecked": 32,
+          "baseAdmissibleWithLegacyAllowance": 4,
+          "activeNonBlankReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            },
+            {
+              "test": "L2",
+              "answer": "yes",
+              "revision": 1
+            }
+          ],
+          "minimalExplanation": [
+            "L1"
+          ],
+          "collectionRevision": "ash-74353dfded91",
+          "modelVersion": "seam-2",
+          "independentCheckCommand": "node scripts/verify-proof.cjs <exported-package.json>"
+        },
+        "museumLabel": "In The Ash Copy, all 1 surviving physical reconstructions separate Queen Saira's fragment from the negation, reading that the queen ordered the gates opened. This textual finding is established by L1 (yes, rev 1). It reports only what the surviving depositions state, not a historical verdict on the queen's actual conduct."
+      },
+      "witnesses": [
+        {
+          "idx": 8,
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "names": [
+            [
+              "A+",
+              "Q+",
+              "E+",
+              "I+",
+              "P+",
+              "G+"
+            ],
+            [
+              "B+",
+              "W+",
+              "D+",
+              "N+",
+              "O+",
+              "H+"
+            ]
+          ],
+          "denied": false,
+          "disputedBoxes": [],
+          "rejected": [],
+          "boxes": {},
+          "disagreedByBox": {},
+          "score": -1.271443799036905,
+          "constantScore": -8.294336877808885,
+          "seams": [
+            {
+              "from": "A",
+              "to": "Q",
+              "ink": 92,
+              "fibres": 93,
+              "gap": 1,
+              "p": 0.9785358202602382,
+              "logP": -0.02169788549847174
+            },
+            {
+              "from": "Q",
+              "to": "E",
+              "ink": 63,
+              "fibres": 87,
+              "gap": 9,
+              "p": 0.8482549137870871,
+              "logP": -0.16457408248213035
+            },
+            {
+              "from": "E",
+              "to": "I",
+              "ink": 74,
+              "fibres": 86,
+              "gap": 2,
+              "p": 0.9410435962012903,
+              "logP": -0.06076581081926209
+            },
+            {
+              "from": "I",
+              "to": "P",
+              "ink": 67,
+              "fibres": 56,
+              "gap": 10,
+              "p": 0.6770663216254823,
+              "logP": -0.3899860468717399
+            },
+            {
+              "from": "P",
+              "to": "G",
+              "ink": 99,
+              "fibres": 88,
+              "gap": 4,
+              "p": 0.9748003464668792,
+              "logP": -0.02552260180759634
+            },
+            {
+              "from": "B",
+              "to": "W",
+              "ink": 97,
+              "fibres": 77,
+              "gap": 1,
+              "p": 0.970068489465831,
+              "logP": -0.030388602280581625
+            },
+            {
+              "from": "W",
+              "to": "D",
+              "ink": 62,
+              "fibres": 62,
+              "gap": 7,
+              "p": 0.7346844774620658,
+              "logP": -0.30831415430188935
+            },
+            {
+              "from": "D",
+              "to": "N",
+              "ink": 84,
+              "fibres": 55,
+              "gap": 5,
+              "p": 0.8636820383868844,
+              "logP": -0.1465505890370853
+            },
+            {
+              "from": "N",
+              "to": "O",
+              "ink": 92,
+              "fibres": 74,
+              "gap": 3,
+              "p": 0.9522624495182764,
+              "logP": -0.04891459991704827
+            },
+            {
+              "from": "O",
+              "to": "H",
+              "ink": 73,
+              "fibres": 89,
+              "gap": 5,
+              "p": 0.9279945435382896,
+              "logP": -0.07472942602110022
+            }
+          ],
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "transcriptionKey": "At dawn, the queen did indeed order the gates opened.\nAt dusk, the warden did not order the gates opened.",
+          "answers": {
+            "L1": "yes",
+            "L2": "yes",
+            "L3": "yes",
+            "L4": "no"
+          }
+        }
+      ],
+      "constant": {
+        "top": {
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "score": -8.294336877808885,
+          "weight": 1,
+          "denied": false,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "denialWeight": 0
+      },
+      "blank": [
+        {
+          "instead": "L1",
+          "total": 2,
+          "verdict": "Disputed",
+          "preferred": "L3"
+        },
+        {
+          "instead": "L2",
+          "total": 2,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        }
+      ],
+      "policy": {
+        "suspended": false,
+        "recommended": {
+          "id": "STOP",
+          "price": 0,
+          "cost": 0,
+          "patches": [],
+          "worst": 0,
+          "expected": 0,
+          "mean": 0,
+          "expectedCost": 0,
+          "branches": []
+        },
+        "choices": [
+          {
+            "id": "STOP",
+            "price": 0,
+            "cost": 0,
+            "patches": [],
+            "worst": 0,
+            "expected": 0,
+            "mean": 0,
+            "expectedCost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "runtimeMs": 0.035,
+        "blankRemaining": true,
+        "budget": 1,
+        "patches": {
+          "all": [
+            "D2",
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "consumed": [
+            "H1",
+            "N1"
+          ],
+          "available": [
+            "D2",
+            "Q1"
+          ],
+          "blankUsed": false
+        },
+        "preferred": "STOP"
+      }
+    },
+    {
+      "state": {
+        "phase": "Study",
+        "version": 7,
+        "pending": "",
+        "budget": 0,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          },
+          {
+            "test": "L3",
+            "answer": "no",
+            "revision": 1,
+            "actor": "examiner"
+          }
+        ],
+        "revisions": []
+      },
+      "patches": [
+        "D2"
+      ],
+      "finding": {
+        "folio": null,
+        "version": null,
+        "collectionName": "The Ash Copy",
+        "collectionRevision": "ash-74353dfded91",
+        "allowanceUsed": 0,
+        "modelVersion": "seam-2",
+        "verdict": "Conflict",
+        "negative": 0,
+        "positive": 0,
+        "pairs": 0,
+        "total": 0,
+        "distinctTranscriptions": 0,
+        "transcriptions": 0,
+        "core": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "repair": [
+          "L1"
+        ],
+        "checks": [
+          {
+            "ids": [],
+            "total": 4,
+            "negative": 2,
+            "positive": 2,
+            "pairs": 4
+          },
+          {
+            "ids": [
+              "L1"
+            ],
+            "total": 2,
+            "negative": 0,
+            "positive": 2,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L2"
+            ],
+            "total": 2,
+            "negative": 1,
+            "positive": 1,
+            "pairs": 1
+          },
+          {
+            "ids": [
+              "L3"
+            ],
+            "total": 2,
+            "negative": 1,
+            "positive": 1,
+            "pairs": 1
+          },
+          {
+            "ids": [
+              "L1",
+              "L2"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L1",
+              "L3"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L2",
+              "L3"
+            ],
+            "total": 1,
+            "negative": 1,
+            "positive": 0,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L1",
+              "L2",
+              "L3"
+            ],
+            "total": 0,
+            "negative": 0,
+            "positive": 0,
+            "pairs": 0
+          }
+        ],
+        "label": "In The Ash Copy, no legal reconstruction survives all recorded evidence. The minimal conflicting readings are L1 (yes, rev 1), L2 (yes, rev 1), L3 (no, rev 1). Until the conflict is resolved, no inscription attributing the order to Queen Saira can be defended; these records concern textual testimony rather than a historical verdict on her conduct.",
+        "confidence": null,
+        "candidates": [],
+        "contrast": null,
+        "strongestDenial": null,
+        "strongestAffirmation": null,
+        "comparison": null,
+        "explanation": {
+          "kind": "conflict",
+          "minimalConflictCore": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "minimalConflictReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            },
+            {
+              "test": "L2",
+              "answer": "yes",
+              "revision": 1
+            },
+            {
+              "test": "L3",
+              "answer": "no",
+              "revision": 1
+            }
+          ],
+          "conflictCoreSize": 3,
+          "conflictMinimalityEvidence": {
+            "exhaustiveSmallerSubsetsChecked": 7,
+            "smallerSubsetsStillAdmissible": [
+              {
+                "subset": [
+                  "L1",
+                  "L2"
+                ],
+                "survivors": 1
+              },
+              {
+                "subset": [
+                  "L1",
+                  "L3"
+                ],
+                "survivors": 1
+              },
+              {
+                "subset": [
+                  "L2",
+                  "L3"
+                ],
+                "survivors": 1
+              }
+            ]
+          },
+          "repairableByWithdrawal": true,
+          "minimalWithdrawal": [
+            "L1"
+          ],
+          "withdrawalSize": 1,
+          "restoredArrangementsCount": 1,
+          "withdrawalMinimalityEvidence": {
+            "exhaustiveSmallerWithdrawalsChecked": 0
+          },
+          "distinction": "The minimal conflicting subset (MUS) identifies the smallest set of modern readings that is already self-contradictory given the fixed physical and legacy rules. The minimal withdrawal set (MCS) is the smallest set of readings that must be temporarily set aside to hit every conflicting core and restore at least one admissible arrangement. One explains why the record is inconsistent; the other identifies the smallest set of modern claims whose reconsideration could restore consistency."
+        },
+        "proof": null,
+        "museumLabel": "In The Ash Copy, no legal reconstruction survives all recorded evidence. The minimal conflicting readings are L1 (yes, rev 1), L2 (yes, rev 1), L3 (no, rev 1). Until the conflict is resolved, no inscription attributing the order to Queen Saira can be defended; these records concern textual testimony rather than a historical verdict on her conduct."
+      },
+      "witnesses": [],
+      "constant": {
+        "denialWeight": null
+      },
+      "blank": [
+        {
+          "instead": "L1",
+          "total": 1,
+          "verdict": "Denied",
+          "preferred": "STOP"
+        },
+        {
+          "instead": "L2",
+          "total": 1,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        },
+        {
+          "instead": "L3",
+          "total": 1,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        }
+      ],
+      "policy": {
+        "suspended": true,
+        "reason": "Conflict suspends planning until the evidence is reviewed.",
+        "recommended": null,
+        "choices": [],
+        "states": 0,
+        "runtimeMs": 0.026,
+        "blankRemaining": true,
+        "budget": 0,
+        "patches": {
+          "all": [
+            "D2",
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "consumed": [
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "available": [
+            "D2"
+          ],
+          "blankUsed": false
+        },
+        "preferred": "Suspended"
+      }
+    },
+    {
+      "state": {
+        "phase": "Study",
+        "version": 8,
+        "pending": "",
+        "budget": 0,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          },
+          {
+            "test": "L3",
+            "answer": "yes",
+            "revision": 2,
+            "actor": "examiner",
+            "reason": "Second reading of the archived image."
+          }
+        ],
+        "revisions": [
+          {
+            "test": "L3",
+            "fromAnswer": "no",
+            "toAnswer": "yes",
+            "fromRevision": 1,
+            "toRevision": 2,
+            "reason": "Second reading of the archived image.",
+            "actor": "examiner",
+            "version": 8
+          }
+        ]
+      },
+      "patches": [
+        "D2"
+      ],
+      "finding": {
+        "folio": null,
+        "version": null,
+        "collectionName": "The Ash Copy",
+        "collectionRevision": "ash-74353dfded91",
+        "allowanceUsed": 0,
+        "modelVersion": "seam-2",
+        "verdict": "Affirmed",
+        "negative": 0,
+        "positive": 1,
+        "pairs": 0,
+        "total": 1,
+        "distinctTranscriptions": 1,
+        "transcriptions": 1,
+        "core": [
+          "L1"
+        ],
+        "repair": null,
+        "checks": [
+          {
+            "ids": [],
+            "total": 4,
+            "negative": 2,
+            "positive": 2,
+            "pairs": 4
+          },
+          {
+            "ids": [
+              "L1"
+            ],
+            "total": 2,
+            "negative": 0,
+            "positive": 2,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L2"
+            ],
+            "total": 2,
+            "negative": 1,
+            "positive": 1,
+            "pairs": 1
+          },
+          {
+            "ids": [
+              "L3"
+            ],
+            "total": 2,
+            "negative": 1,
+            "positive": 1,
+            "pairs": 1
+          },
+          {
+            "ids": [
+              "L1",
+              "L2"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L1",
+              "L3"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L2",
+              "L3"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L1",
+              "L2",
+              "L3"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          }
+        ],
+        "label": "In The Ash Copy, all 1 surviving physical reconstructions separate Queen Saira's fragment from the negation, reading that the queen ordered the gates opened. This textual finding is established by L1 (yes, rev 1). It reports only what the surviving depositions state, not a historical verdict on the queen's actual conduct.",
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.271443799036905,
+            "weight": 1,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          }
+        ],
+        "contrast": null,
+        "strongestDenial": null,
+        "strongestAffirmation": {
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "score": -1.271443799036905,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "comparison": null,
+        "explanation": {
+          "kind": "decisive",
+          "verdict": "Affirmed",
+          "minimalSubset": [
+            "L1"
+          ],
+          "minimalReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            }
+          ],
+          "size": 1,
+          "minimalityEvidence": {
+            "exhaustiveSmallerSubsetsChecked": 1,
+            "noSmallerSubsetSufficient": true,
+            "counterexamplesOfSizeMinusOne": [
+              {
+                "subset": [],
+                "verdict": "Disputed",
+                "total": 4
+              }
+            ]
+          }
+        },
+        "proof": {
+          "claim": "Affirmed",
+          "oppositeClaim": "Q and N share a row (Denial)",
+          "oppositeAdmissibleCount": 0,
+          "supportingArrangement": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "supportingLines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "supportingDisputedBoxes": [],
+          "totalPhysicalArrangementsChecked": 32,
+          "baseAdmissibleWithLegacyAllowance": 4,
+          "activeNonBlankReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            },
+            {
+              "test": "L2",
+              "answer": "yes",
+              "revision": 1
+            },
+            {
+              "test": "L3",
+              "answer": "yes",
+              "revision": 2
+            }
+          ],
+          "minimalExplanation": [
+            "L1"
+          ],
+          "collectionRevision": "ash-74353dfded91",
+          "modelVersion": "seam-2",
+          "independentCheckCommand": "node scripts/verify-proof.cjs <exported-package.json>"
+        },
+        "museumLabel": "In The Ash Copy, all 1 surviving physical reconstructions separate Queen Saira's fragment from the negation, reading that the queen ordered the gates opened. This textual finding is established by L1 (yes, rev 1). It reports only what the surviving depositions state, not a historical verdict on the queen's actual conduct."
+      },
+      "witnesses": [
+        {
+          "idx": 8,
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "names": [
+            [
+              "A+",
+              "Q+",
+              "E+",
+              "I+",
+              "P+",
+              "G+"
+            ],
+            [
+              "B+",
+              "W+",
+              "D+",
+              "N+",
+              "O+",
+              "H+"
+            ]
+          ],
+          "denied": false,
+          "disputedBoxes": [],
+          "rejected": [],
+          "boxes": {},
+          "disagreedByBox": {},
+          "score": -1.271443799036905,
+          "constantScore": -8.294336877808885,
+          "seams": [
+            {
+              "from": "A",
+              "to": "Q",
+              "ink": 92,
+              "fibres": 93,
+              "gap": 1,
+              "p": 0.9785358202602382,
+              "logP": -0.02169788549847174
+            },
+            {
+              "from": "Q",
+              "to": "E",
+              "ink": 63,
+              "fibres": 87,
+              "gap": 9,
+              "p": 0.8482549137870871,
+              "logP": -0.16457408248213035
+            },
+            {
+              "from": "E",
+              "to": "I",
+              "ink": 74,
+              "fibres": 86,
+              "gap": 2,
+              "p": 0.9410435962012903,
+              "logP": -0.06076581081926209
+            },
+            {
+              "from": "I",
+              "to": "P",
+              "ink": 67,
+              "fibres": 56,
+              "gap": 10,
+              "p": 0.6770663216254823,
+              "logP": -0.3899860468717399
+            },
+            {
+              "from": "P",
+              "to": "G",
+              "ink": 99,
+              "fibres": 88,
+              "gap": 4,
+              "p": 0.9748003464668792,
+              "logP": -0.02552260180759634
+            },
+            {
+              "from": "B",
+              "to": "W",
+              "ink": 97,
+              "fibres": 77,
+              "gap": 1,
+              "p": 0.970068489465831,
+              "logP": -0.030388602280581625
+            },
+            {
+              "from": "W",
+              "to": "D",
+              "ink": 62,
+              "fibres": 62,
+              "gap": 7,
+              "p": 0.7346844774620658,
+              "logP": -0.30831415430188935
+            },
+            {
+              "from": "D",
+              "to": "N",
+              "ink": 84,
+              "fibres": 55,
+              "gap": 5,
+              "p": 0.8636820383868844,
+              "logP": -0.1465505890370853
+            },
+            {
+              "from": "N",
+              "to": "O",
+              "ink": 92,
+              "fibres": 74,
+              "gap": 3,
+              "p": 0.9522624495182764,
+              "logP": -0.04891459991704827
+            },
+            {
+              "from": "O",
+              "to": "H",
+              "ink": 73,
+              "fibres": 89,
+              "gap": 5,
+              "p": 0.9279945435382896,
+              "logP": -0.07472942602110022
+            }
+          ],
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "transcriptionKey": "At dawn, the queen did indeed order the gates opened.\nAt dusk, the warden did not order the gates opened.",
+          "answers": {
+            "L1": "yes",
+            "L2": "yes",
+            "L3": "yes",
+            "L4": "no"
+          }
+        }
+      ],
+      "constant": {
+        "top": {
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "score": -8.294336877808885,
+          "weight": 1,
+          "denied": false,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "denialWeight": 0
+      },
+      "blank": [
+        {
+          "instead": "L1",
+          "total": 1,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        },
+        {
+          "instead": "L2",
+          "total": 1,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        },
+        {
+          "instead": "L3",
+          "total": 1,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        }
+      ],
+      "policy": {
+        "suspended": false,
+        "recommended": {
+          "id": "STOP",
+          "price": 0,
+          "cost": 0,
+          "patches": [],
+          "worst": 0,
+          "expected": 0,
+          "mean": 0,
+          "expectedCost": 0,
+          "branches": []
+        },
+        "choices": [
+          {
+            "id": "STOP",
+            "price": 0,
+            "cost": 0,
+            "patches": [],
+            "worst": 0,
+            "expected": 0,
+            "mean": 0,
+            "expectedCost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "runtimeMs": 0.025,
+        "blankRemaining": true,
+        "budget": 0,
+        "patches": {
+          "all": [
+            "D2",
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "consumed": [
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "available": [
+            "D2"
+          ],
+          "blankUsed": false
+        },
+        "preferred": "STOP"
+      }
+    },
+    {
+      "state": {
+        "phase": "Published",
+        "version": 10,
+        "pending": "",
+        "budget": 0,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1,
+            "actor": "examiner"
+          },
+          {
+            "test": "L3",
+            "answer": "yes",
+            "revision": 2,
+            "actor": "examiner",
+            "reason": "Second reading of the archived image."
+          }
+        ],
+        "revisions": [
+          {
+            "test": "L3",
+            "fromAnswer": "no",
+            "toAnswer": "yes",
+            "fromRevision": 1,
+            "toRevision": 2,
+            "reason": "Second reading of the archived image.",
+            "actor": "examiner",
+            "version": 8
+          }
+        ]
+      },
+      "patches": [
+        "D2"
+      ],
+      "finding": {
+        "folio": null,
+        "version": null,
+        "collectionName": "The Ash Copy",
+        "collectionRevision": "ash-74353dfded91",
+        "allowanceUsed": 0,
+        "modelVersion": "seam-2",
+        "verdict": "Affirmed",
+        "negative": 0,
+        "positive": 1,
+        "pairs": 0,
+        "total": 1,
+        "distinctTranscriptions": 1,
+        "transcriptions": 1,
+        "core": [
+          "L1"
+        ],
+        "repair": null,
+        "checks": [
+          {
+            "ids": [],
+            "total": 4,
+            "negative": 2,
+            "positive": 2,
+            "pairs": 4
+          },
+          {
+            "ids": [
+              "L1"
+            ],
+            "total": 2,
+            "negative": 0,
+            "positive": 2,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L2"
+            ],
+            "total": 2,
+            "negative": 1,
+            "positive": 1,
+            "pairs": 1
+          },
+          {
+            "ids": [
+              "L3"
+            ],
+            "total": 2,
+            "negative": 1,
+            "positive": 1,
+            "pairs": 1
+          },
+          {
+            "ids": [
+              "L1",
+              "L2"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L1",
+              "L3"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L2",
+              "L3"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          },
+          {
+            "ids": [
+              "L1",
+              "L2",
+              "L3"
+            ],
+            "total": 1,
+            "negative": 0,
+            "positive": 1,
+            "pairs": 0
+          }
+        ],
+        "label": "In The Ash Copy, all 1 surviving physical reconstructions separate Queen Saira's fragment from the negation, reading that the queen ordered the gates opened. This textual finding is established by L1 (yes, rev 1). It reports only what the surviving depositions state, not a historical verdict on the queen's actual conduct.",
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.271443799036905,
+            "weight": 1,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "disputedBoxes": [],
+            "disagreedByBox": {}
+          }
+        ],
+        "contrast": null,
+        "strongestDenial": null,
+        "strongestAffirmation": {
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "score": -1.271443799036905,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "comparison": null,
+        "explanation": {
+          "kind": "decisive",
+          "verdict": "Affirmed",
+          "minimalSubset": [
+            "L1"
+          ],
+          "minimalReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            }
+          ],
+          "size": 1,
+          "minimalityEvidence": {
+            "exhaustiveSmallerSubsetsChecked": 1,
+            "noSmallerSubsetSufficient": true,
+            "counterexamplesOfSizeMinusOne": [
+              {
+                "subset": [],
+                "verdict": "Disputed",
+                "total": 4
+              }
+            ]
+          }
+        },
+        "proof": {
+          "claim": "Affirmed",
+          "oppositeClaim": "Q and N share a row (Denial)",
+          "oppositeAdmissibleCount": 0,
+          "supportingArrangement": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "supportingLines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "supportingDisputedBoxes": [],
+          "totalPhysicalArrangementsChecked": 32,
+          "baseAdmissibleWithLegacyAllowance": 4,
+          "activeNonBlankReadings": [
+            {
+              "test": "L1",
+              "answer": "yes",
+              "revision": 1
+            },
+            {
+              "test": "L2",
+              "answer": "yes",
+              "revision": 1
+            },
+            {
+              "test": "L3",
+              "answer": "yes",
+              "revision": 2
+            }
+          ],
+          "minimalExplanation": [
+            "L1"
+          ],
+          "collectionRevision": "ash-74353dfded91",
+          "modelVersion": "seam-2",
+          "independentCheckCommand": "node scripts/verify-proof.cjs <exported-package.json>"
+        },
+        "museumLabel": "In The Ash Copy, all 1 surviving physical reconstructions separate Queen Saira's fragment from the negation, reading that the queen ordered the gates opened. This textual finding is established by L1 (yes, rev 1). It reports only what the surviving depositions state, not a historical verdict on the queen's actual conduct."
+      },
+      "witnesses": [
+        {
+          "idx": 8,
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "names": [
+            [
+              "A+",
+              "Q+",
+              "E+",
+              "I+",
+              "P+",
+              "G+"
+            ],
+            [
+              "B+",
+              "W+",
+              "D+",
+              "N+",
+              "O+",
+              "H+"
+            ]
+          ],
+          "denied": false,
+          "disputedBoxes": [],
+          "rejected": [],
+          "boxes": {},
+          "disagreedByBox": {},
+          "score": -1.271443799036905,
+          "constantScore": -8.294336877808885,
+          "seams": [
+            {
+              "from": "A",
+              "to": "Q",
+              "ink": 92,
+              "fibres": 93,
+              "gap": 1,
+              "p": 0.9785358202602382,
+              "logP": -0.02169788549847174
+            },
+            {
+              "from": "Q",
+              "to": "E",
+              "ink": 63,
+              "fibres": 87,
+              "gap": 9,
+              "p": 0.8482549137870871,
+              "logP": -0.16457408248213035
+            },
+            {
+              "from": "E",
+              "to": "I",
+              "ink": 74,
+              "fibres": 86,
+              "gap": 2,
+              "p": 0.9410435962012903,
+              "logP": -0.06076581081926209
+            },
+            {
+              "from": "I",
+              "to": "P",
+              "ink": 67,
+              "fibres": 56,
+              "gap": 10,
+              "p": 0.6770663216254823,
+              "logP": -0.3899860468717399
+            },
+            {
+              "from": "P",
+              "to": "G",
+              "ink": 99,
+              "fibres": 88,
+              "gap": 4,
+              "p": 0.9748003464668792,
+              "logP": -0.02552260180759634
+            },
+            {
+              "from": "B",
+              "to": "W",
+              "ink": 97,
+              "fibres": 77,
+              "gap": 1,
+              "p": 0.970068489465831,
+              "logP": -0.030388602280581625
+            },
+            {
+              "from": "W",
+              "to": "D",
+              "ink": 62,
+              "fibres": 62,
+              "gap": 7,
+              "p": 0.7346844774620658,
+              "logP": -0.30831415430188935
+            },
+            {
+              "from": "D",
+              "to": "N",
+              "ink": 84,
+              "fibres": 55,
+              "gap": 5,
+              "p": 0.8636820383868844,
+              "logP": -0.1465505890370853
+            },
+            {
+              "from": "N",
+              "to": "O",
+              "ink": 92,
+              "fibres": 74,
+              "gap": 3,
+              "p": 0.9522624495182764,
+              "logP": -0.04891459991704827
+            },
+            {
+              "from": "O",
+              "to": "H",
+              "ink": 73,
+              "fibres": 89,
+              "gap": 5,
+              "p": 0.9279945435382896,
+              "logP": -0.07472942602110022
+            }
+          ],
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "transcriptionKey": "At dawn, the queen did indeed order the gates opened.\nAt dusk, the warden did not order the gates opened.",
+          "answers": {
+            "L1": "yes",
+            "L2": "yes",
+            "L3": "yes",
+            "L4": "no"
+          }
+        }
+      ],
+      "constant": {
+        "top": {
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "score": -8.294336877808885,
+          "weight": 1,
+          "denied": false,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "disputedBoxes": [],
+          "disagreedByBox": {}
+        },
+        "denialWeight": 0
+      },
+      "blank": [
+        {
+          "instead": "L1",
+          "total": 1,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        },
+        {
+          "instead": "L2",
+          "total": 1,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        },
+        {
+          "instead": "L3",
+          "total": 1,
+          "verdict": "Affirmed",
+          "preferred": "STOP"
+        }
+      ],
+      "policy": {
+        "suspended": false,
+        "recommended": {
+          "id": "STOP",
+          "price": 0,
+          "cost": 0,
+          "patches": [],
+          "worst": 0,
+          "expected": 0,
+          "mean": 0,
+          "expectedCost": 0,
+          "branches": []
+        },
+        "choices": [
+          {
+            "id": "STOP",
+            "price": 0,
+            "cost": 0,
+            "patches": [],
+            "worst": 0,
+            "expected": 0,
+            "mean": 0,
+            "expectedCost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "runtimeMs": 0.017,
+        "blankRemaining": true,
+        "budget": 0,
+        "patches": {
+          "all": [
+            "D2",
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "consumed": [
+            "H1",
+            "N1",
+            "Q1"
+          ],
+          "available": [
+            "D2"
+          ],
+          "blankUsed": false
+        },
+        "preferred": "STOP"
+      }
+    }
+  ]
+}

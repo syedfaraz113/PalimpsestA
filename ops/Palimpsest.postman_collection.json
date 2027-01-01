@@ -137,6 +137,82 @@
           }
         ]
       }
+    },
+    {
+      "name": "Check",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/folio/{{folio}}/check?at={{at}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"{{order}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Historical",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/folio/{{folio}}?at={{at}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Replay command",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/folio/{{folio}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{{command}}"
+        }
+      }
+    },
+    {
+      "name": "Compare",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/folio/{{folio}}/analysis?at={{at}}&ranking=constant",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
     }
   ],
   "variable": [
@@ -159,6 +235,18 @@
     {
       "key": "token",
       "value": ""
+    },
+    {
+      "key": "at",
+      "value": "1"
+    },
+    {
+      "key": "order",
+      "value": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+"
+    },
+    {
+      "key": "command",
+      "value": "{\"action\":\"authorise\",\"version\":1,\"key\":\"demo-t4\",\"test\":\"T4\"}"
     }
   ]
 }

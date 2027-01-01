@@ -1,0 +1,10 @@
+Independent lock succeeded. Same folio timed out in ms 252.07394
+Lock acquired after release
+Index Scan using sample_folio_version_key on sample  (cost=0.42..8.44 rows=1 width=16) (actual time=0.027..0.027 rows=1.00 loops=1)
+  Index Cond: (((folio)::text = 'id-42'::text) AND (version = 7))
+  Index Searches: 1
+  Buffers: local read=4
+Planning:
+  Buffers: shared hit=26, local read=3
+Planning Time: 0.164 ms
+Execution Time: 0.041 ms
