@@ -41,6 +41,7 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.8",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"

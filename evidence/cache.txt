@@ -1,0 +1,4 @@
+cold cache-1798782973741 0 16.319ms palimpsest_cache_reads_total{result="miss"} 1
+warm cache-1798782973741 0 10.361ms palimpsest_cache_reads_total{result="miss"} 1 palimpsest_cache_reads_total{result="hit"} 1
+after commit cache-1798782973741 1 7.045ms palimpsest_cache_reads_total{result="miss"} 2 palimpsest_cache_reads_total{result="hit"} 1
+repeat cache-1798782973741 1 7.022ms palimpsest_cache_reads_total{result="miss"} 2 palimpsest_cache_reads_total{result="hit"} 2

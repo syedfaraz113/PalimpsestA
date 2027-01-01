@@ -24,16 +24,80 @@ export type Reading = { test: string; answer: string; revision: number };
 export type Position = { budget: number; readings: Reading[] };
 const load = (name: string) =>
   JSON.parse(readFileSync("data/" + name + ".json", "utf8"));
-export const collection: Collection = load(
-  process.env.COLLECTION === "ash" ? "ash" : "flood",
-);
+if (process.env.COLLECTION && !/^[a-zA-Z0-9_-]+$/.test(process.env.COLLECTION))
+  throw Error("Invalid collection name");
+export const collection: Collection = load(process.env.COLLECTION || "flood");
 export const model = load("model");
-export function probability(s: { ink: number; fibres: number; gap: number }) {
-  const z = [1, s.ink / 100, s.fibres / 100, s.gap / 20].reduce(
-    (n, x, i) => n + x * model.w[i],
-    0,
+export function validate(c: Collection) {
+  const num = (v: number, n: number) => Number.isFinite(v) && v >= 0 && v <= n;
+  const int = (v: number, n: number) => Number.isInteger(v) && num(v, n);
+  const text = (v: string) => typeof v === "string" && v.trim().length > 0;
+  const valid = (v: string) => text(v) && /^[A-Za-z0-9_]{1,24}$/.test(v);
+  const ids = new Set(c.fragments.map((t) => t.id));
+  const fact = (r: Fact) =>
+    ids.has(r.a) &&
+    (["upper", "turned"].includes(r.kind) ||
+      (["same", "before"].includes(r.kind) && ids.has(r.b)));
+  if (
+    !text(c.name) ||
+    !int(c.length, 7) ||
+    c.length < 4 ||
+    !int(c.budget, 6) ||
+    !int(c.allowance, Number.MAX_SAFE_INTEGER) ||
+    c.fragments.length !== 2 * c.length ||
+    ids.size !== c.fragments.length ||
+    !["A", "B", "Q", "W", "N"].every((x) => ids.has(x)) ||
+    !c.fragments.every(
+      (t) =>
+        valid(t.id) &&
+        text(t.words) &&
+        text(t.marks) &&
+        t.marks.length === 2 &&
+        typeof t.turn === "boolean" &&
+        num(t.ink, 100) &&
+        num(t.fibres, 100) &&
+        num(t.level, 25) &&
+        Array.isArray(t.slots) &&
+        t.slots.length &&
+        t.slots.every((x) => int(x, c.length - 1)),
+    ) ||
+    c.cards.length > 12 ||
+    !c.cards.every(
+      (r) => fact(r) && text(r.box) && typeof r.yes === "boolean",
+    ) ||
+    c.tests.length > 10 ||
+    new Set(c.tests.map((t) => t.id)).size !== c.tests.length ||
+    !c.tests.every(
+      (t) =>
+        valid(t.id) &&
+        t.id !== "STOP" &&
+        fact(t) &&
+        int(t.cost, Number.MAX_SAFE_INTEGER) &&
+        t.cost > 0 &&
+        Array.isArray(t.patches) &&
+        t.patches.length &&
+        t.patches.every(text),
+    )
+  )
+    throw Error("Invalid collection");
+}
+validate(collection);
+export const revision = require("crypto")
+  .createHash("sha256")
+  .update(JSON.stringify([collection, model]))
+  .digest("hex");
+export function probability(
+  s: { ink: number; fibres: number; gap: number },
+  w: number[] = model.w,
+) {
+  const a = s.ink / 100,
+    b = s.fibres / 100,
+    c = s.gap / 25,
+    x = [1, a, b, c, a * b, a * c, b * c, a * a, b * b, c * c];
+  return Math.min(
+    1 - 1e-9,
+    Math.max(1e-9, 1 / (1 + Math.exp(-w.reduce((z, v, i) => z + v * x[i], 0)))),
   );
-  return 1 / (1 + Math.exp(-z));
 }
 type Tile = Strip & { reverse: boolean; left: string; right: string };
 type Rows = Tile[][];
@@ -49,15 +113,18 @@ export function holds(rows: Rows, rule: Fact) {
       return rows[a].some((t) => t.id === rule.a && t.reverse);
     case "before":
       return (
+        a === b &&
         rows.flat().findIndex((t) => t.id === rule.a) <
-        rows.flat().findIndex((t) => t.id === rule.b)
+          rows.flat().findIndex((t) => t.id === rule.b)
       );
     default:
       return false;
   }
 }
 export const join = (left: string, right: string) =>
-  left === "?" || right === "?" || left === right;
+  !["^", "$"].includes(left) &&
+  !["^", "$"].includes(right) &&
+  (left === "?" || right === "?" || left === right);
 function edge(a: Tile, b: Tile) {
   const x = {
     ink: 100 - Math.abs(a.ink - b.ink),
@@ -67,9 +134,10 @@ function edge(a: Tile, b: Tile) {
   return { from: a.id, to: b.id, ...x, p: probability(x) };
 }
 function describe(rows: Rows) {
-  const rejected = collection.cards
-    .filter((c) => holds(rows, c) !== c.yes)
-    .map((c) => c.box);
+  const disagreements = collection.cards.filter(
+    (c) => holds(rows, c) !== c.yes,
+  );
+  const rejected = [...new Set(disagreements.map((c) => c.box))];
   const seams = rows.flatMap((row) =>
     row.slice(1).map((b, i) => edge(row[i], b)),
   );
@@ -84,6 +152,9 @@ function describe(rows: Rows) {
     names,
     denied,
     rejected,
+    boxes: Object.fromEntries(
+      rejected.map((b) => [b, disagreements.filter((c) => c.box === b)]),
+    ),
     score,
     seams,
     lines: rows.map((r) => r.map((t) => t.words).join(" ")),
@@ -101,7 +172,7 @@ function enumerate() {
   function visit(n: number) {
     if (n === 2 * size) {
       const w = describe(rows);
-      if (w.rejected.length <= collection.allowance) out.push(w);
+      out.push(w);
       return;
     }
     const col = n % size,
@@ -129,14 +200,19 @@ function enumerate() {
     }
   }
   visit(0);
-  return out.sort((a, b) => b.score - a.score || a.key.localeCompare(b.key));
+  return out.sort((a, b) => b.score - a.score || ascii(a.key, b.key));
+}
+function ascii(a: string, b: string) {
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 const worlds = enumerate();
-function survivors(readings: Reading[]) {
-  return worlds.filter((w) =>
-    readings.every(
-      (r) => r.answer === "blank" || w.answers[r.test] === r.answer,
-    ),
+function survivors(readings: Reading[], allowance = collection.allowance) {
+  return worlds.filter(
+    (w) =>
+      w.rejected.length <= allowance &&
+      readings.every(
+        (r) => r.answer === "blank" || w.answers[r.test] === r.answer,
+      ),
   );
 }
 export function inspect(key: string, readings: Reading[]) {
@@ -150,8 +226,16 @@ function counts(pool: World[]) {
     pairs: negative * (pool.length - negative),
   };
 }
-export function analyse(readings: Reading[]) {
-  const pool = survivors(readings);
+export function analyse(
+  readings: Reading[],
+  allowance = collection.allowance,
+  constant = false,
+) {
+  const pool = survivors(readings, allowance);
+  if (constant) pool.sort((a, b) => ascii(a.key, b.key));
+  const score = (w: World) =>
+    constant ? w.seams.length * Math.log(model.constant) : w.score;
+
   const { negative, positive, pairs } = counts(pool);
   const verdict = !pool.length
     ? "Conflict"
@@ -161,10 +245,96 @@ export function analyse(readings: Reading[]) {
         ? "Denied"
         : "Disputed";
   const sample = pool.slice(0, 12);
-  const weights = pool.map((w) => Math.exp(w.score - (pool[0]?.score || 0)));
+  const weights = pool.map((w) => Math.exp(score(w) - score(pool[0])));
   const mass = weights.reduce((a, b) => a + b, 0);
+  const active = readings
+    .filter((r) => r.answer !== "blank")
+    .sort((a, b) => ascii(a.test, b.test));
+  const checks: {
+    ids: string[];
+    total: number;
+    negative: number;
+    positive: number;
+  }[] = [];
+  let core: string[] | null = null,
+    repair: string[] | null = null;
+  if (verdict !== "Disputed") {
+    const subsets: Reading[][] = [[]];
+    for (const r of active) subsets.push(...subsets.map((l) => [...l, r]));
+    const order = (a: string[], b: string[]) =>
+      a.length - b.length || ascii(a.join(","), b.join(","));
+    for (const sub of subsets) {
+      const p = survivors(sub, allowance),
+        n = counts(p),
+        ids = sub.map((r) => r.test);
+      checks.push({
+        ids,
+        total: p.length,
+        negative: n.negative,
+        positive: n.positive,
+      });
+      if (
+        (!pool.length ? !p.length : negative ? !n.positive : !n.negative) &&
+        (!core || order(ids, core) < 0)
+      )
+        core = ids;
+      const withdrawn = active
+        .filter((r) => !sub.includes(r))
+        .map((r) => r.test);
+      if (!pool.length && p.length && (!repair || order(withdrawn, repair) < 0))
+        repair = withdrawn;
+    }
+  }
+  const denial = pool.find((w) => w.denied),
+    affirmation = pool.find((w) => !w.denied);
+  const differences =
+    denial && affirmation
+      ? denial.seams
+          .map((e, i) => {
+            const x = affirmation.seams[i];
+            return {
+              position: i,
+              denial: e.from + "→" + e.to,
+              affirmation: x.from + "→" + x.to,
+              delta: constant ? 0 : Math.log(e.p) - Math.log(x.p),
+            };
+          })
+          .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
+      : [];
+  const citation = core?.length
+    ? active
+        .filter((r) => core!.includes(r.test))
+        .map((r) => r.test + " " + r.answer)
+        .join(", ")
+    : "the opening rules and catalogue";
+  const label =
+    (verdict === "Disputed"
+      ? "Disputed. Both " +
+        denial?.key +
+        " (denial) and " +
+        affirmation?.key +
+        " (affirmation) survive."
+      : verdict +
+        " under " +
+        citation +
+        ". " +
+        (pool.length
+          ? "The surviving text " +
+            (negative ? "denies" : "affirms") +
+            " the queen gave the order."
+          : "No admissible reconstruction survives.")) +
+    " These depositions cannot establish what actually happened.";
   return {
     verdict,
+    core,
+    repair,
+    checks,
+    label,
+    differences,
+    allowance,
+    ranking: constant ? "constant" : model.selected,
+    transcriptions: new Set(pool.map((w) => JSON.stringify(w.lines))).size,
+
     negative,
     positive,
     pairs,
@@ -173,100 +343,143 @@ export function analyse(readings: Reading[]) {
       ? weights.filter((_, i) => pool[i].denied).reduce((a, b) => a + b, 0) /
         mass
       : null,
-    candidates: sample.map(({ key, score, denied, lines }) => ({
-      key,
-      score,
-      denied,
-      lines,
+    candidates: sample.map((w) => ({
+      key: w.key,
+      score: score(w),
+      denied: w.denied,
+      lines: w.lines,
     })),
     contrast: pool.find((w) => w.denied !== pool[0].denied)?.key,
   };
 }
-export function remaining(s: Position) {
-  const used = collection.tests.filter((t) =>
-    s.readings.some((r) => r.test === t.id && r.answer !== "blank"),
-  );
-  const patches = used.flatMap((t) => t.patches);
-  return collection.tests.filter(
-    (t) =>
-      t.cost <= s.budget &&
-      !s.readings.some((r) => r.test === t.id) &&
-      !t.patches.some((p) => patches.includes(p)),
+export function inventory(s: Position & { pending?: string }) {
+  const spent = collection.tests
+    .filter(
+      (t) => t.id === s.pending || s.readings.some((r) => r.test === t.id),
+    )
+    .flatMap((t) => t.patches);
+  return [...new Set(collection.tests.flatMap((t) => t.patches))].filter(
+    (p) => !spent.includes(p),
   );
 }
-export function recommend(s: Position) {
-  const cache = new Map<string, number>();
+export function remaining(s: Position) {
+  const free = inventory(s);
+  return collection.tests.filter(
+    (t) => t.cost <= s.budget && t.patches.every((p) => free.includes(p)),
+  );
+}
+type Choice = {
+  id: string;
+  worst: number;
+  mean: number;
+  cost: number;
+  branches: Branch[];
+};
+type Branch = {
+  answer: string;
+  size: number;
+  pairs: number;
+  probability: number;
+  budget: number;
+  blankLeft: boolean;
+  next: Choice;
+};
+export function recommend(s: Position & { pending?: string }, cheap = false) {
+  const cache = new Map<string, Choice[]>();
+  const compare = (a: Choice, b: Choice) => {
+    if (cheap && a.id !== b.id) {
+      const price = (id: string) =>
+        collection.tests.find((t) => t.id === id)?.cost ?? Infinity;
+      return price(a.id) - price(b.id) || ascii(a.id, b.id);
+    }
+    const diff = (v: number) => (Math.abs(v) <= 1e-9 ? 0 : v);
+    return (
+      a.worst - b.worst ||
+      diff(a.mean - b.mean) ||
+      diff(a.cost - b.cost) ||
+      (a.id === "STOP" ? -1 : b.id === "STOP" ? 1 : ascii(a.id, b.id))
+    );
+  };
   function choose(
     pool: World[],
     tests: Probe[],
     credits: number,
     blank: boolean,
-    depth: number,
-  ) {
+    conditions: string[],
+  ): Choice[] {
+    const key = JSON.stringify([
+      conditions.slice().sort(),
+      tests.map((t) => t.id),
+      credits,
+      blank,
+    ]);
+    const saved = cache.get(key);
+    if (saved) return saved;
     const { pairs } = counts(pool);
-    const result: {
-      id: string;
-      worst: number;
-      mean: number;
-      branches: { answer: string; size: number; pairs: number }[];
-    }[] = [];
+    const result: Choice[] = [
+      { id: "STOP", worst: pairs, mean: pairs, cost: 0, branches: [] },
+    ];
+    cache.set(key, result);
     if (!pairs) return result;
     for (const t of tests) {
       if (t.cost > credits) continue;
-      const rest = tests.filter(
-        (u) => u !== t && !u.patches.some((p) => t.patches.includes(p)),
-      );
-      const branches = [];
+      const budget = credits - t.cost,
+        rest = tests.filter(
+          (u) =>
+            u.cost <= budget && !u.patches.some((p) => t.patches.includes(p)),
+        );
+      const branches: Branch[] = [];
       for (const answer of blank ? ["yes", "no", "blank"] : ["yes", "no"]) {
-        const next =
-          answer === "blank"
-            ? pool
-            : pool.filter((w) => w.answers[t.id] === answer);
+        const skip = answer === "blank",
+          next = skip ? pool : pool.filter((w) => w.answers[t.id] === answer);
         if (!next.length) continue;
-        const k = JSON.stringify([
-          next.length,
-          credits - t.cost,
-          rest.map((x) => x.id),
-          answer === "blank",
-        ]);
-        let value = cache.get(k);
-        if (value === undefined) {
-          const future =
-            depth < 3
-              ? choose(
-                  next,
-                  rest,
-                  credits - t.cost,
-                  blank && answer !== "blank",
-                  depth + 1,
-                )
-              : [];
-          value = future[0]?.worst ?? counts(next).pairs;
-          cache.set(k, value);
-        }
-        branches.push({ answer, size: next.length, pairs: value });
+        const probability = skip
+          ? 0.2
+          : ((blank ? 0.8 : 1) * next.length) / pool.length;
+        const best = choose(
+          next,
+          rest,
+          budget,
+          blank && !skip,
+          skip ? conditions : [...conditions, t.id + "=" + answer],
+        )[0];
+        branches.push({
+          answer,
+          probability,
+          budget,
+          blankLeft: blank && !skip,
+          size: next.length,
+          pairs: best.worst,
+          next: best,
+        });
       }
       result.push({
         id: t.id,
-        worst: Math.max(...branches.map((b) => b.pairs)),
-        mean: branches.reduce((a, b) => a + b.pairs, 0) / branches.length,
         branches,
+        worst: Math.max(...branches.map((b) => b.pairs)),
+        mean: branches.reduce((n, b) => n + b.probability * b.next.mean, 0),
+        cost: branches.reduce(
+          (n, b) => n + b.probability * b.next.cost,
+          t.cost,
+        ),
       });
     }
-    return result.sort(
-      (a, b) =>
-        a.worst - b.worst || a.mean - b.mean || a.id.localeCompare(b.id),
-    );
+    return result.sort(compare);
   }
   const pool = survivors(s.readings);
+  const choices =
+    !pool.length || s.pending
+      ? []
+      : choose(
+          pool,
+          remaining(s),
+          s.budget,
+          !s.readings.some((r) => r.answer === "blank"),
+          [],
+        );
   return {
-    choices: choose(
-      pool,
-      remaining(s),
-      s.budget,
-      !s.readings.some((r) => r.answer === "blank"),
-      0,
-    ),
+    preferred: choices[0]?.id ?? "Suspended",
+    choices,
     states: cache.size,
   };
 }

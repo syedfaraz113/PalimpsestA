@@ -1,0 +1,62 @@
+publication Published 7
+Published v7 identical on east west
+{
+  runId: 'healthy-1798782936480',
+  seed: 241934,
+  cpu: 'AMD EPYC 9V74 80-Core Processor',
+  cores: 9,
+  ramBytes: 10451402752,
+  platform: 'linux',
+  node: 'v24.24.0',
+  clients: 20,
+  warm: 100,
+  total: 1000,
+  seconds: 1.1986760650000001,
+  throughput: 834.2537481133403,
+  reads: { n: 900, p50: 19.4160380000003, p95: 46.549676999999974 },
+  writes: { n: 100, p50: 36.893018000000666, p95: 72.61149399999977 },
+  all: { n: 1000, p50: 20.650170000000344, p95: 50.246102000000064 },
+  errors: 0,
+  timeouts: 0,
+  deliberateConflicts: 0,
+  reconciled: 100,
+  instances: { east: 500, west: 500 },
+  events: []
+}
+{
+  runId: 'interrupted-1798782938736',
+  seed: 241934,
+  cpu: 'AMD EPYC 9V74 80-Core Processor',
+  cores: 9,
+  ramBytes: 10451402752,
+  platform: 'linux',
+  node: 'v24.24.0',
+  clients: 20,
+  warm: 100,
+  total: 1000,
+  seconds: 2.2383311729999997,
+  throughput: 446.76141406712213,
+  reads: { n: 900, p50: 17.366406000000097, p95: 37.80217799999991 },
+  writes: { n: 100, p50: 34.15702800000054, p95: 70.1756720000003 },
+  all: { n: 1000, p50: 18.184810000000653, p95: 46.91920400000072 },
+  errors: 0,
+  timeouts: 0,
+  deliberateConflicts: 0,
+  reconciled: 100,
+  instances: { east: 750, west: 250 },
+  events: [
+    {
+      after: 200,
+      up: false,
+      start: 1798782939388,
+      complete: 1798782939403
+    },
+    {
+      after: 700,
+      up: true,
+      start: 1798782939893,
+      complete: 1798782941029
+    }
+  ]
+}
+Published v7 identical on west east

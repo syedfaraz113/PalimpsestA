@@ -1,0 +1,57 @@
+
+> palimpsest-archive@1.0.0 test
+> node --test tests/*.test.cjs
+
+✔ edge (1.60986ms)
+✔ different colours (0.221449ms)
+✔ unknown (0.136142ms)
+✔ range (0.15519ms)
+✔ opening account (0.152266ms)
+✔ start (0.570937ms)
+✔ inspection catalogue (0.264603ms)
+✔ inspect (1.697369ms)
+✔ unknown cannot replace exterior (3.110136ms)
+✔ internal caret excluded (0.140749ms)
+✔ before across rows false (0.170042ms)
+✔ separate boxes from cards (0.592109ms)
+✔ all reference witnesses admitted (0.393474ms)
+✔ physical versus textual (2.803552ms)
+✔ opposing witness (0.651877ms)
+✔ constant mass (0.515145ms)
+✔ logit scaling (0.266576ms)
+✔ unrecognised card (1.262064ms)
+✔ duplicate ID (0.155791ms)
+✔ zero cost (0.270982ms)
+✔ no overbudget (0.073669ms)
+✔ pending spends immediately (0.038197ms)
+✔ pending consumes shared patch (0.119928ms)
+✔ blank consumes shared patch (0.090124ms)
+✔ blank leaves population (0.283211ms)
+✔ second blank (1.164118ms)
+✔ cannot rewrite blank (0.294026ms)
+✔ must change answer (0.132396ms)
+✔ must explain appeal (0.152046ms)
+✔ appeal preserves budget and original (0.750559ms)
+✔ unexpected payload (0.096614ms)
+✔ wrong operator (0.177163ms)
+✔ cannot submit pending (0.26965ms)
+✔ cannot record another inspection (0.361637ms)
+✔ published immutable (0.120238ms)
+✔ proof needs both readings (0.338092ms)
+✔ exact opening options and tolerance (86.334829ms)
+✔ no blank branch after blank (3.005391ms)
+✔ stop with no budget (0.229391ms)
+✔ Ash appeal and minimum repairs (499.920754ms)
+✔ seed 241934 • joint enumeration and control 0 (148.199323ms)
+✔ seed 241934 • joint enumeration and control 1 (259.531439ms)
+✔ seed 241934 • joint enumeration and control 2 (121.482657ms)
+✔ seed 241934 • joint enumeration and control 3 (143.58199ms)
+✔ seed 241934 • joint enumeration and control 4 (145.380111ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1320.932889

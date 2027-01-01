@@ -148,3 +148,86 @@ p {
     break-inside: avoid;
   }
 }
+.strips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 6px 0 16px;
+}
+.strips button {
+  font:
+    16px Georgia,
+    serif;
+  flex: 1;
+  margin: 0;
+  min-width: 65px;
+  background: #fffcf4;
+  color: #214842;
+  border-color: #aa9978;
+}
+.strips button[aria-pressed="true"] {
+  background: #204943;
+  color: white;
+  text-decoration: underline;
+}
+button:disabled {
+  opacity: 0.5;
+}
+.branch {
+  padding-left: 12px;
+  border-left: 2px solid #c8bea9;
+  margin: 10px 0;
+}
+.labeltext {
+  font:
+    19px/1.5 Georgia,
+    serif;
+  border-left: 3px solid #9c6730;
+  padding-left: 16px;
+}
+input[name="order"],
+select {
+  width: calc(100% - 10px);
+}
+small,
+.work,
+details {
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 3px solid #ba6215;
+  outline-offset: 3px;
+}
+@media (max-width: 550px) {
+  nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  td,
+  th {
+    font-size: 12px;
+    padding: 6px 3px;
+    overflow-wrap: anywhere;
+  }
+  td button {
+    padding: 7px 4px;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics > div {
+    padding: 9px;
+  }
+  .metrics strong {
+    font-size: 21px;
+  }
+  header input {
+    width: 175px;
+  }
+  small {
+    font-size: 11px;
+  }
+  .paper {
+    padding: 12px;
+  }
+}

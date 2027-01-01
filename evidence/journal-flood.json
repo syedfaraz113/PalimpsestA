@@ -1,0 +1,1370 @@
+[
+  {
+    "seq": 100003,
+    "folio": "flood",
+    "version": 1,
+    "actor": "curator",
+    "key": "9c5f034b-8ebd-4177-a5a1-bf1d9407f4aa",
+    "command": {
+      "key": "9c5f034b-8ebd-4177-a5a1-bf1d9407f4aa",
+      "version": 0,
+      "action": "open"
+    },
+    "snapshot": {
+      "phase": "Study",
+      "version": 1,
+      "pending": "",
+      "budget": 4,
+      "readings": []
+    },
+    "at": "2027-01-01T05:54:48.934Z",
+    "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+    "request": "a411c97f-1293-4b96-baa8-781a1ac824f1",
+    "response": {
+      "phase": "Study",
+      "version": 1,
+      "pending": "",
+      "budget": 4,
+      "readings": [],
+      "folio": "flood",
+      "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+      "model": "seam-2",
+      "freePatches": [
+        "Q1",
+        "D1",
+        "D2",
+        "N1",
+        "O1",
+        "O2",
+        "W1",
+        "E1",
+        "G1",
+        "I1",
+        "P1"
+      ],
+      "available": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "finding": {
+        "verdict": "Disputed",
+        "core": null,
+        "repair": null,
+        "checks": [],
+        "label": "Disputed. Both A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+ (denial) and A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+ (affirmation) survive. These depositions cannot establish what actually happened.",
+        "differences": [
+          {
+            "position": 2,
+            "denial": "D→N",
+            "affirmation": "D→I",
+            "delta": -0.12595017336487183
+          },
+          {
+            "position": 4,
+            "denial": "P→G",
+            "affirmation": "O→H",
+            "delta": 0.04920682421350388
+          },
+          {
+            "position": 9,
+            "denial": "O→H",
+            "affirmation": "P→G",
+            "delta": -0.04920682421350388
+          },
+          {
+            "position": 7,
+            "denial": "E→I",
+            "affirmation": "E→N",
+            "delta": -0.025956360756952977
+          },
+          {
+            "position": 3,
+            "denial": "N→P",
+            "affirmation": "I→O",
+            "delta": -0.012049913702473273
+          },
+          {
+            "position": 8,
+            "denial": "I→O",
+            "affirmation": "N→P",
+            "delta": 0.012049913702473273
+          },
+          {
+            "position": 0,
+            "denial": "A→Q",
+            "affirmation": "A→Q",
+            "delta": 0
+          },
+          {
+            "position": 1,
+            "denial": "Q→D",
+            "affirmation": "Q→D",
+            "delta": 0
+          },
+          {
+            "position": 5,
+            "denial": "B→W",
+            "affirmation": "B→W",
+            "delta": 0
+          },
+          {
+            "position": 6,
+            "denial": "W→E",
+            "affirmation": "W→E",
+            "delta": 0
+          }
+        ],
+        "allowance": 1,
+        "ranking": "logit",
+        "transcriptions": 4,
+        "negative": 16,
+        "positive": 16,
+        "pairs": 256,
+        "total": 32,
+        "confidence": 0.49849957587065613,
+        "candidates": [
+          {
+            "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+            "score": -0.3827124934251227,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+",
+            "score": -0.3827124934251227,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+            "score": -0.5346190275469476,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "score": -0.5346190275469476,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D-.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E-.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E-.N+.P+.G+/B+.W+.D-.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D-.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E-.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E-.I+.O+.H+/B+.W+.D-.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ],
+        "contrast": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+"
+      }
+    }
+  },
+  {
+    "seq": 100004,
+    "folio": "flood",
+    "version": 2,
+    "actor": "curator",
+    "key": "6bda5723-dd75-4599-b775-8eabac72517c",
+    "command": {
+      "key": "6bda5723-dd75-4599-b775-8eabac72517c",
+      "version": 1,
+      "action": "authorise",
+      "test": "T4"
+    },
+    "snapshot": {
+      "phase": "Pending",
+      "version": 2,
+      "pending": "T4",
+      "budget": 3,
+      "readings": []
+    },
+    "at": "2027-01-01T05:54:48.946Z",
+    "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+    "request": "7dfc05be-2be8-4df7-993e-a406be3f2f1e",
+    "response": {
+      "phase": "Pending",
+      "version": 2,
+      "pending": "T4",
+      "budget": 3,
+      "readings": [],
+      "folio": "flood",
+      "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+      "model": "seam-2",
+      "freePatches": [
+        "Q1",
+        "D1",
+        "D2",
+        "O2",
+        "W1",
+        "E1",
+        "G1",
+        "I1",
+        "P1"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Disputed",
+        "core": null,
+        "repair": null,
+        "checks": [],
+        "label": "Disputed. Both A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+ (denial) and A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+ (affirmation) survive. These depositions cannot establish what actually happened.",
+        "differences": [
+          {
+            "position": 2,
+            "denial": "D→N",
+            "affirmation": "D→I",
+            "delta": -0.12595017336487183
+          },
+          {
+            "position": 4,
+            "denial": "P→G",
+            "affirmation": "O→H",
+            "delta": 0.04920682421350388
+          },
+          {
+            "position": 9,
+            "denial": "O→H",
+            "affirmation": "P→G",
+            "delta": -0.04920682421350388
+          },
+          {
+            "position": 7,
+            "denial": "E→I",
+            "affirmation": "E→N",
+            "delta": -0.025956360756952977
+          },
+          {
+            "position": 3,
+            "denial": "N→P",
+            "affirmation": "I→O",
+            "delta": -0.012049913702473273
+          },
+          {
+            "position": 8,
+            "denial": "I→O",
+            "affirmation": "N→P",
+            "delta": 0.012049913702473273
+          },
+          {
+            "position": 0,
+            "denial": "A→Q",
+            "affirmation": "A→Q",
+            "delta": 0
+          },
+          {
+            "position": 1,
+            "denial": "Q→D",
+            "affirmation": "Q→D",
+            "delta": 0
+          },
+          {
+            "position": 5,
+            "denial": "B→W",
+            "affirmation": "B→W",
+            "delta": 0
+          },
+          {
+            "position": 6,
+            "denial": "W→E",
+            "affirmation": "W→E",
+            "delta": 0
+          }
+        ],
+        "allowance": 1,
+        "ranking": "logit",
+        "transcriptions": 4,
+        "negative": 16,
+        "positive": 16,
+        "pairs": 256,
+        "total": 32,
+        "confidence": 0.49849957587065613,
+        "candidates": [
+          {
+            "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+            "score": -0.3827124934251227,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+",
+            "score": -0.3827124934251227,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+            "score": -0.5346190275469476,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "score": -0.5346190275469476,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D-.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E-.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E-.N+.P+.G+/B+.W+.D-.I+.O+.H+",
+            "score": -0.7511454530235698,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D-.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E-.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E-.I+.O+.H+/B+.W+.D-.N+.P+.G+",
+            "score": -0.9030519871453945,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ],
+        "contrast": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+"
+      }
+    }
+  },
+  {
+    "seq": 100005,
+    "folio": "flood",
+    "version": 3,
+    "actor": "examiner",
+    "key": "e18fb853-127f-47ce-8738-129c0d6b15aa",
+    "command": {
+      "key": "e18fb853-127f-47ce-8738-129c0d6b15aa",
+      "version": 2,
+      "action": "record",
+      "test": "T4",
+      "answer": "yes"
+    },
+    "snapshot": {
+      "phase": "Study",
+      "version": 3,
+      "pending": "",
+      "budget": 3,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        }
+      ]
+    },
+    "at": "2027-01-01T05:54:48.956Z",
+    "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+    "request": "2b9181d3-a30d-413f-b422-fe1e8a6729c8",
+    "response": {
+      "phase": "Study",
+      "version": 3,
+      "pending": "",
+      "budget": 3,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "folio": "flood",
+      "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+      "model": "seam-2",
+      "freePatches": [
+        "Q1",
+        "D1",
+        "D2",
+        "O2",
+        "W1",
+        "E1",
+        "G1",
+        "I1",
+        "P1"
+      ],
+      "available": [
+        "T1",
+        "T3",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "finding": {
+        "verdict": "Disputed",
+        "core": null,
+        "repair": null,
+        "checks": [],
+        "label": "Disputed. Both A+.W+.E+.I+.P+.G+/B+.Q+.D+.N+.O+.H+ (denial) and A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+ (affirmation) survive. These depositions cannot establish what actually happened.",
+        "differences": [
+          {
+            "position": 3,
+            "denial": "I→P",
+            "affirmation": "N→O",
+            "delta": -0.3410714469546916
+          },
+          {
+            "position": 8,
+            "denial": "N→O",
+            "affirmation": "I→P",
+            "delta": 0.3410714469546916
+          },
+          {
+            "position": 7,
+            "denial": "D→N",
+            "affirmation": "D→I",
+            "delta": -0.12595017336487183
+          },
+          {
+            "position": 4,
+            "denial": "P→G",
+            "affirmation": "O→H",
+            "delta": 0.04920682421350388
+          },
+          {
+            "position": 9,
+            "denial": "O→H",
+            "affirmation": "P→G",
+            "delta": -0.04920682421350388
+          },
+          {
+            "position": 2,
+            "denial": "E→I",
+            "affirmation": "E→N",
+            "delta": -0.025956360756952977
+          },
+          {
+            "position": 0,
+            "denial": "A→W",
+            "affirmation": "A→W",
+            "delta": 0
+          },
+          {
+            "position": 1,
+            "denial": "W→E",
+            "affirmation": "W→E",
+            "delta": 0
+          },
+          {
+            "position": 5,
+            "denial": "B→Q",
+            "affirmation": "B→Q",
+            "delta": 0
+          },
+          {
+            "position": 6,
+            "denial": "Q→D",
+            "affirmation": "Q→D",
+            "delta": 0
+          }
+        ],
+        "allowance": 1,
+        "ranking": "logit",
+        "transcriptions": 2,
+        "negative": 4,
+        "positive": 4,
+        "pairs": 16,
+        "total": 8,
+        "confidence": 0.4620962261310687,
+        "candidates": [
+          {
+            "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "score": -2.8423543499094412,
+            "denied": true,
+            "lines": [
+              "At dawn, the warden did indeed order the gates opened.",
+              "At dusk, the queen did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "score": -2.8423543499094412,
+            "denied": true,
+            "lines": [
+              "At dawn, the warden did indeed order the gates opened.",
+              "At dusk, the queen did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.I+.P+.H+/B+.Q+.D+.N+.O+.G+",
+            "score": -3.6305772776149423,
+            "denied": true,
+            "lines": [
+              "At dawn, the warden did indeed order the gates opened.",
+              "At dusk, the queen did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.I+.P+.H+/B+.Q+.D+.N+.O+.G+",
+            "score": -3.6305772776149423,
+            "denied": true,
+            "lines": [
+              "At dawn, the warden did indeed order the gates opened.",
+              "At dusk, the queen did not order the gates opened."
+            ]
+          }
+        ],
+        "contrast": "A+.W+.E+.I+.P+.G+/B+.Q+.D+.N+.O+.H+"
+      }
+    }
+  },
+  {
+    "seq": 100006,
+    "folio": "flood",
+    "version": 4,
+    "actor": "curator",
+    "key": "9bf414c6-6476-4e1a-a5e3-150acf7bb100",
+    "command": {
+      "key": "9bf414c6-6476-4e1a-a5e3-150acf7bb100",
+      "version": 3,
+      "action": "authorise",
+      "test": "T5"
+    },
+    "snapshot": {
+      "phase": "Pending",
+      "version": 4,
+      "pending": "T5",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        }
+      ]
+    },
+    "at": "2027-01-01T05:54:48.965Z",
+    "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+    "request": "7c9b9fcf-4151-4889-bd72-92bc09f7ce73",
+    "response": {
+      "phase": "Pending",
+      "version": 4,
+      "pending": "T5",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "folio": "flood",
+      "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+      "model": "seam-2",
+      "freePatches": [
+        "D1",
+        "D2",
+        "W1",
+        "E1",
+        "G1",
+        "I1",
+        "P1"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Disputed",
+        "core": null,
+        "repair": null,
+        "checks": [],
+        "label": "Disputed. Both A+.W+.E+.I+.P+.G+/B+.Q+.D+.N+.O+.H+ (denial) and A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+ (affirmation) survive. These depositions cannot establish what actually happened.",
+        "differences": [
+          {
+            "position": 3,
+            "denial": "I→P",
+            "affirmation": "N→O",
+            "delta": -0.3410714469546916
+          },
+          {
+            "position": 8,
+            "denial": "N→O",
+            "affirmation": "I→P",
+            "delta": 0.3410714469546916
+          },
+          {
+            "position": 7,
+            "denial": "D→N",
+            "affirmation": "D→I",
+            "delta": -0.12595017336487183
+          },
+          {
+            "position": 4,
+            "denial": "P→G",
+            "affirmation": "O→H",
+            "delta": 0.04920682421350388
+          },
+          {
+            "position": 9,
+            "denial": "O→H",
+            "affirmation": "P→G",
+            "delta": -0.04920682421350388
+          },
+          {
+            "position": 2,
+            "denial": "E→I",
+            "affirmation": "E→N",
+            "delta": -0.025956360756952977
+          },
+          {
+            "position": 0,
+            "denial": "A→W",
+            "affirmation": "A→W",
+            "delta": 0
+          },
+          {
+            "position": 1,
+            "denial": "W→E",
+            "affirmation": "W→E",
+            "delta": 0
+          },
+          {
+            "position": 5,
+            "denial": "B→Q",
+            "affirmation": "B→Q",
+            "delta": 0
+          },
+          {
+            "position": 6,
+            "denial": "Q→D",
+            "affirmation": "Q→D",
+            "delta": 0
+          }
+        ],
+        "allowance": 1,
+        "ranking": "logit",
+        "transcriptions": 2,
+        "negative": 4,
+        "positive": 4,
+        "pairs": 16,
+        "total": 8,
+        "confidence": 0.4620962261310687,
+        "candidates": [
+          {
+            "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "score": -2.8423543499094412,
+            "denied": true,
+            "lines": [
+              "At dawn, the warden did indeed order the gates opened.",
+              "At dusk, the queen did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "score": -2.8423543499094412,
+            "denied": true,
+            "lines": [
+              "At dawn, the warden did indeed order the gates opened.",
+              "At dusk, the queen did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.I+.P+.H+/B+.Q+.D+.N+.O+.G+",
+            "score": -3.6305772776149423,
+            "denied": true,
+            "lines": [
+              "At dawn, the warden did indeed order the gates opened.",
+              "At dusk, the queen did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.I+.P+.H+/B+.Q+.D+.N+.O+.G+",
+            "score": -3.6305772776149423,
+            "denied": true,
+            "lines": [
+              "At dawn, the warden did indeed order the gates opened.",
+              "At dusk, the queen did not order the gates opened."
+            ]
+          }
+        ],
+        "contrast": "A+.W+.E+.I+.P+.G+/B+.Q+.D+.N+.O+.H+"
+      }
+    }
+  },
+  {
+    "seq": 100007,
+    "folio": "flood",
+    "version": 5,
+    "actor": "examiner",
+    "key": "fc67c601-3fc6-428d-84ae-d4bff9cce09d",
+    "command": {
+      "key": "fc67c601-3fc6-428d-84ae-d4bff9cce09d",
+      "version": 4,
+      "action": "record",
+      "test": "T5",
+      "answer": "no"
+    },
+    "snapshot": {
+      "phase": "Study",
+      "version": 5,
+      "pending": "",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "T5",
+          "answer": "no",
+          "revision": 1
+        }
+      ]
+    },
+    "at": "2027-01-01T05:54:48.975Z",
+    "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+    "request": "4b663dca-e5f0-4766-80f7-008097926d1a",
+    "response": {
+      "phase": "Study",
+      "version": 5,
+      "pending": "",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "T5",
+          "answer": "no",
+          "revision": 1
+        }
+      ],
+      "folio": "flood",
+      "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+      "model": "seam-2",
+      "freePatches": [
+        "D1",
+        "D2",
+        "W1",
+        "E1",
+        "G1",
+        "I1",
+        "P1"
+      ],
+      "available": [
+        "T3",
+        "T6",
+        "T7",
+        "T9"
+      ],
+      "finding": {
+        "verdict": "Affirmed",
+        "core": [
+          "T4",
+          "T5"
+        ],
+        "repair": null,
+        "checks": [
+          {
+            "ids": [],
+            "total": 32,
+            "negative": 16,
+            "positive": 16
+          },
+          {
+            "ids": [
+              "T4"
+            ],
+            "total": 8,
+            "negative": 4,
+            "positive": 4
+          },
+          {
+            "ids": [
+              "T5"
+            ],
+            "total": 16,
+            "negative": 12,
+            "positive": 4
+          },
+          {
+            "ids": [
+              "T4",
+              "T5"
+            ],
+            "total": 4,
+            "negative": 0,
+            "positive": 4
+          }
+        ],
+        "label": "Affirmed under T4 yes, T5 no. The surviving text affirms the queen gave the order. These depositions cannot establish what actually happened.",
+        "differences": [],
+        "allowance": 1,
+        "ranking": "logit",
+        "transcriptions": 1,
+        "negative": 0,
+        "positive": 4,
+        "pairs": 0,
+        "total": 4,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seq": 100008,
+    "folio": "flood",
+    "version": 6,
+    "actor": "curator",
+    "key": "451822de-78f9-4c93-bdf2-094f58da02f4",
+    "command": {
+      "key": "451822de-78f9-4c93-bdf2-094f58da02f4",
+      "version": 5,
+      "action": "submit"
+    },
+    "snapshot": {
+      "phase": "Review",
+      "version": 6,
+      "pending": "",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "T5",
+          "answer": "no",
+          "revision": 1
+        }
+      ]
+    },
+    "at": "2027-01-01T05:54:48.984Z",
+    "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+    "request": "f05caa0b-7e69-46d8-aaa1-c326eebb344e",
+    "response": {
+      "phase": "Review",
+      "version": 6,
+      "pending": "",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "T5",
+          "answer": "no",
+          "revision": 1
+        }
+      ],
+      "folio": "flood",
+      "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+      "model": "seam-2",
+      "freePatches": [
+        "D1",
+        "D2",
+        "W1",
+        "E1",
+        "G1",
+        "I1",
+        "P1"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Affirmed",
+        "core": [
+          "T4",
+          "T5"
+        ],
+        "repair": null,
+        "checks": [
+          {
+            "ids": [],
+            "total": 32,
+            "negative": 16,
+            "positive": 16
+          },
+          {
+            "ids": [
+              "T4"
+            ],
+            "total": 8,
+            "negative": 4,
+            "positive": 4
+          },
+          {
+            "ids": [
+              "T5"
+            ],
+            "total": 16,
+            "negative": 12,
+            "positive": 4
+          },
+          {
+            "ids": [
+              "T4",
+              "T5"
+            ],
+            "total": 4,
+            "negative": 0,
+            "positive": 4
+          }
+        ],
+        "label": "Affirmed under T4 yes, T5 no. The surviving text affirms the queen gave the order. These depositions cannot establish what actually happened.",
+        "differences": [],
+        "allowance": 1,
+        "ranking": "logit",
+        "transcriptions": 1,
+        "negative": 0,
+        "positive": 4,
+        "pairs": 0,
+        "total": 4,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "seq": 100009,
+    "folio": "flood",
+    "version": 7,
+    "actor": "historian",
+    "key": "649b7f1e-16cf-49af-81b0-9cb31879261b",
+    "command": {
+      "key": "649b7f1e-16cf-49af-81b0-9cb31879261b",
+      "version": 6,
+      "action": "publish"
+    },
+    "snapshot": {
+      "phase": "Published",
+      "version": 7,
+      "pending": "",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "T5",
+          "answer": "no",
+          "revision": 1
+        }
+      ]
+    },
+    "at": "2027-01-01T05:54:48.996Z",
+    "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+    "request": "47fbf7f8-f517-4d91-a8fd-0d3f366e9240",
+    "response": {
+      "phase": "Published",
+      "version": 7,
+      "pending": "",
+      "budget": 1,
+      "readings": [
+        {
+          "test": "T4",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "T5",
+          "answer": "no",
+          "revision": 1
+        }
+      ],
+      "folio": "flood",
+      "revision": "7296184bd48934b921008c746e3db5166a9bfe58fa06e524d5b314d6f4681132",
+      "model": "seam-2",
+      "freePatches": [
+        "D1",
+        "D2",
+        "W1",
+        "E1",
+        "G1",
+        "I1",
+        "P1"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Affirmed",
+        "core": [
+          "T4",
+          "T5"
+        ],
+        "repair": null,
+        "checks": [
+          {
+            "ids": [],
+            "total": 32,
+            "negative": 16,
+            "positive": 16
+          },
+          {
+            "ids": [
+              "T4"
+            ],
+            "total": 8,
+            "negative": 4,
+            "positive": 4
+          },
+          {
+            "ids": [
+              "T5"
+            ],
+            "total": 16,
+            "negative": 12,
+            "positive": 4
+          },
+          {
+            "ids": [
+              "T4",
+              "T5"
+            ],
+            "total": 4,
+            "negative": 0,
+            "positive": 4
+          }
+        ],
+        "label": "Affirmed under T4 yes, T5 no. The surviving text affirms the queen gave the order. These depositions cannot establish what actually happened.",
+        "differences": [],
+        "allowance": 1,
+        "ranking": "logit",
+        "transcriptions": 1,
+        "negative": 0,
+        "positive": 4,
+        "pairs": 0,
+        "total": 4,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+            "score": -2.690447815787616,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+            "score": -3.478670743493117,
+            "denied": false,
+            "lines": [
+              "At dawn, the warden did not order the gates opened.",
+              "At dusk, the queen did indeed order the gates opened."
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

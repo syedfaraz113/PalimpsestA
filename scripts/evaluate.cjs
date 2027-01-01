@@ -1,9 +1,7 @@
 const rows = require("../data/archive.json");
-const { probability } = require("../dist/evidence");
-const train = rows.filter((r) => r.batch <= 90),
-  test = rows.filter((r) => r.batch > 90);
+const { probability, model } = require("../dist/evidence");
+const test = rows.filter((r) => r.batch > 90);
 const mean = (a) => a.reduce((n, v) => n + v, 0) / a.length;
-const constant = mean(train.map((s) => s.joined));
 function summary(predict) {
   const bins = Array.from({ length: 5 }, () => []);
   const obs = test.map((row) => {
@@ -24,7 +22,12 @@ function summary(predict) {
 }
 console.log(
   JSON.stringify(
-    { constant: summary(() => constant), logit: summary(probability) },
+    Object.fromEntries(
+      Object.entries(model.methods).map(([name, m]) => [
+        name,
+        summary((s) => probability(s, m.w)),
+      ]),
+    ),
     null,
     2,
   ),

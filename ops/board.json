@@ -40,7 +40,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (status) (rate(palimpsest_http_seconds_count[2m]))",
+          "expr": "sum by (instance,status) (rate(palimpsest_http_seconds_count[2m]))",
           "refId": "A"
         }
       ]
@@ -103,7 +103,7 @@
       },
       "targets": [
         {
-          "expr": "up{folio=\"palimpsest\"}",
+          "expr": "up{job=\"palimpsest\"}",
           "refId": "A"
         }
       ]
@@ -124,7 +124,49 @@
       },
       "targets": [
         {
-          "expr": "process_resident_memory_bytes{folio=\"palimpsest\"}",
+          "expr": "process_resident_memory_bytes{job=\"palimpsest\"}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 7,
+      "title": "HTTP failure fraction",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(palimpsest_http_seconds_count{status=~\"[45]..\"}[2m])) / sum(rate(palimpsest_http_seconds_count[2m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 8,
+      "title": "Cache hit fraction",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(palimpsest_cache_reads_total{result=\"hit\"}[2m])) / sum(rate(palimpsest_cache_reads_total[2m]))",
           "refId": "A"
         }
       ]

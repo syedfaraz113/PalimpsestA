@@ -1,0 +1,14 @@
+groups:
+  - name: archive
+    interval: 5s
+    rules:
+      - alert: ReplicaLost
+        expr: sum(up{job="palimpsest"}) < 2
+        for: 10s
+        annotations:
+          summary: Fewer than two API targets respond
+      - alert: SlowArchive
+        expr: histogram_quantile(0.95,sum by(le)(rate(palimpsest_http_seconds_bucket[2m]))) > 0.5
+        for: 1m
+        annotations:
+          summary: API p95 above 500 ms
