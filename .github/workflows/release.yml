@@ -33,7 +33,13 @@ jobs:
           node --env-file=.env scripts/rehearsal.cjs
           node --env-file=.env scripts/integration.cjs
           node --env-file=.env scripts/browser.cjs
-          node --env-file=.env scripts/load.cjs
+          docker compose ps > evidence/docker-services.txt
+          node --env-file=.env scripts/incident.cjs
+          node --env-file=.env scripts/dashboard.cjs
+          docker compose down
+          GOOD_IMAGE=palimpsest:local bash ops/rollback.sh 2>&1 | tee evidence/rollback.txt
+          grep 'Restored original publication' evidence/rollback.txt
+          docker compose -p archive_rollback down
       - if: always()
         run: if test -f .env; then docker compose down; fi
       - if: always()
