@@ -15,7 +15,7 @@ jobs:
       - run: node scripts/study.cjs > evidence/check.json && COLLECTION=ash node scripts/study.cjs > evidence/appeal-check.json
       - run: npm audit --omit=dev --audit-level=critical --json > evidence/audit.json
       - run: node scripts/setup.cjs && docker build --build-arg REVISION="$GITHUB_SHA" -t palimpsest:local .
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78
         with:
           image-ref: palimpsest:local
           format: json
