@@ -32,7 +32,8 @@ import {
   probability,
   recommend,
   analyse,
-  inspect,
+  checkArrangement,
+  collectionRevision,
   Reading,
 } from "./evidence";
 function version(at?: string) {
@@ -41,7 +42,7 @@ function version(at?: string) {
     throw new BadRequestException("Invalid version");
   return Number(at);
 }
-const instance = process.env.INSTANCE || hostname();
+const instance = process.env.INSTANCE || process.env.INSTANCE_ID || hostname();
 const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
 if (
   process.env.DATABASE_URL &&
@@ -90,7 +91,7 @@ class Public {
     return {
       ok: true,
       node: instance,
-      release: process.env.RELEASE || "local",
+      release: process.env.RELEASE || process.env.RELEASE_ID || "local",
       revision,
     };
   }
@@ -130,7 +131,13 @@ class ConsoleApi {
     return { p: probability(x), revision };
   }
   @Get("collection") collection() {
-    return { ...collection, model, revision };
+    return {
+      ...collection,
+      model,
+      revision,
+      collectionRevision,
+      releaseId: process.env.RELEASE || "local",
+    };
   }
   @Get("folio/:id/plan") async plan(
     @Param("id") id: string,
@@ -151,8 +158,10 @@ class ConsoleApi {
     @Query("omit") omit?: string,
     @Query("allowance") allowance?: string,
     @Query("ranking") ranking?: string,
+    @Query("model") modelChoice?: string,
   ) {
     const s = await this.ledger.read(id, version(at));
+    ranking = ranking ?? modelChoice;
     if (
       (omit && !collection.tests.some((t) => t.id === omit)) ||
       (ranking && ranking !== "constant") ||
@@ -160,32 +169,77 @@ class ConsoleApi {
     )
       throw new BadRequestException();
     return {
-      folio: id,
-      version: s.version,
       revision,
       model: model.version,
       ...analyse(
         s.readings.filter((r: Reading) => r.test !== omit),
-        version(allowance),
-        ranking === "constant",
+        {
+          folio: id,
+          version: s.version,
+          allowance: version(allowance),
+          useConstantModel: ranking === "constant",
+        },
       ),
     };
   }
   @Post("folio/:id/check") async check(
     @Param("id") id: string,
-    @Body() input: { key: string },
+    @Body() input: { key: string; at?: number; allowance?: number },
     @Query("at") at?: string,
   ) {
-    if (typeof input?.key !== "string" || Object.keys(input).length !== 1)
+    if (
+      typeof input?.key !== "string" ||
+      !input.key.trim() ||
+      Object.keys(input).some((k) => !["key", "at", "allowance"].includes(k)) ||
+      (input.at !== undefined &&
+        (!Number.isInteger(input.at) || at !== undefined)) ||
+      (input.allowance !== undefined &&
+        (!Number.isInteger(input.allowance) ||
+          input.allowance < 0 ||
+          input.allowance > 12))
+    )
       throw new BadRequestException();
-    const s = await this.ledger.read(id, version(at));
-    return inspect(input.key, s.readings);
+    const s = await this.ledger.read(id, input.at ?? version(at));
+    const result = checkArrangement(input.key, s.readings, input.allowance);
+    return result.admitted
+      ? { ...result.arrangement, valid: true, admitted: true, errors: [] }
+      : { ...result, submittedKey: input.key, key: null };
+  }
+  @Get("folio/:id/evidence") async evidence(
+    @Param("id") id: string,
+    @Query("at") at?: string,
+  ) {
+    const state = await this.ledger.read(id, version(at));
+    const events = (await this.ledger.events(id)).filter(
+      (e) => e.version <= state.version,
+    );
+    return {
+      exportedAt: new Date().toISOString(),
+      releaseId: process.env.RELEASE || "local",
+      node: instance,
+      folio: id,
+      version: state.version,
+      phase: state.phase,
+      revision,
+      collectionRevision,
+      modelVersion: model.version,
+      openingCollection: collection,
+      modelRecord: model,
+      state,
+      events,
+    };
   }
   @Get("folio/:id") state(@Param("id") id: string, @Query("at") at?: string) {
     return this.ledger.read(id, version(at));
   }
   @Get("folio/:id/events") events(@Param("id") id: string) {
-    return this.ledger.events(id);
+    return this.ledger.events(id).then((rows) =>
+      rows.map((e) => ({
+        ...e,
+        collectionRevision,
+        modelVersion: model.version,
+      })),
+    );
   }
   @Post("folio/:id") command(
     @Param("id") id: string,
@@ -218,6 +272,10 @@ async function main() {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Request-Id", request);
     res.setHeader("X-Node", instance);
+    res.setHeader(
+      "X-Release",
+      process.env.RELEASE || process.env.RELEASE_ID || "local",
+    );
     res.on("finish", () => {
       const seconds = stop({
         method: req.method,
@@ -227,7 +285,7 @@ async function main() {
         JSON.stringify({
           request,
           node: instance,
-          release: process.env.RELEASE || "local",
+          release: process.env.RELEASE || process.env.RELEASE_ID || "local",
           revision,
           method: req.method,
           path: req.path,

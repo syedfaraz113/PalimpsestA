@@ -108,7 +108,7 @@ export class Ledger {
     const version = cut ?? live.version;
     if (!Number.isInteger(version) || version < 0 || version > live.version)
       throw new BadRequestException("Unknown version");
-    const k = ["folio", revision, id, version].join(":");
+    const k = ["folio-v3", revision, id, version].join(":");
     const cached = cache?.isReady ? await cache.get(k).catch(() => null) : null;
     if (cached) {
       hits.inc({ result: "hit" });

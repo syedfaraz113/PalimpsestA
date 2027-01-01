@@ -23,7 +23,7 @@ jobs:
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: '1'
-      - run: docker compose up --no-build -d --wait
+      - run: docker compose up --no-build -d --wait db && docker compose run --rm --no-deps east node dist/migrate.js && docker compose up --no-build -d --wait
       - name: Staging rehearsal
         env:
           BASE_URL: http://127.0.0.1:8080

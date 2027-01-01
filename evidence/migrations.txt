@@ -1,0 +1,3 @@
+Applied migrations [ 'InitialArchive1700000000001', 'JournalIntegrity1700000000002' ]
+Applied migrations []
+PASS isolated schema, v1 row preserved after two migrations, legacy flagged, edit rejected

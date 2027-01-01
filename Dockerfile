@@ -12,6 +12,7 @@ COPY --from=build /opt/palimpsest/node_modules node_modules
 COPY --from=build /opt/palimpsest/dist dist
 COPY --from=build /opt/palimpsest/public public
 COPY data data
+COPY ops/schema.sql ops/002.sql ./ops/
 ARG REVISION=local
 ENV RELEASE=$REVISION
 ENV HOST=0.0.0.0

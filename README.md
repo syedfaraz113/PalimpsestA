@@ -1,3 +1,13 @@
+# Combined submission · 241934
+
+**Use START.cmd for the Docker demo.** Keep the ZIP intact for Classroom. This version is already on the private [feature branch](https://github.com/syedfaraz113/PalimpsestA/tree/feature/hearing). [PR 2](https://github.com/syedfaraz113/PalimpsestA/pull/2) is the review path. Skip Git import unless you want to inspect the offline history.
+
+The release combines the supplied second console, physical checker, proof explanations and BigInt planner with the first solution’s logistic model, per-version Redis keys, exact response replay, independent enumeration, two replicas and hosted release gates. Use the selected version link for a frozen view. The exhibit under evidence/Staging.pdf supersedes the pre-merge load figures in the main report.
+
+For an existing starter database take a backup, then apply the TypeORM migrations on one process with DATABASE_URL set using npm run migrate after building. Compose initializes the equivalent SQL on a fresh volume. Never run a second collection against the same volume. If a previous trial occupies port 8080, stop that stack from its original folder before launching this one.
+
+From Journal & Replay download the portable evidence package. Run node scripts/verify-proof.cjs path-to-package.json for an independent physical check, then node scripts/replay.cjs path-to-package.json for journal replay with the corresponding COLLECTION. The 79-case suite includes three Chrome journeys. Set CHROME to your browser executable if automatic discovery fails. The separate scripts/browser.cjs checks a second set of cross-session journeys. The three Chrome cases may skip on a browserless host. See evidence/tests.txt and browser.txt for the completed local results.
+
 # Palimpsest · CS 301 L · 241934
 
 Use the extracted folder containing package.json. The original supplied tree is tagged starter in history.bundle. The candidate tag is rc-241934. The independent reviewer, private GitHub URL, CI run, registry digest and approved deployment remain external steps. See WORK.md. The PDF contains the numerical defence.
@@ -6,7 +16,7 @@ Use the extracted folder containing package.json. The original supplied tree is 
 
 Install Git, Node 22.12+ in the 22 series or Node 24 and Docker Desktop with Linux containers. Start Docker Desktop. Double-click START.cmd. This creates local secrets once, builds the image, launches the complete stack, runs an authenticated rehearsal and opens the website. Check the printed demo identifier. Use a new identifier for a manual hearing. Never share .env.
 
-Use three browser profiles or separate sessions. Log in as curator, examiner and historian with their corresponding generated passwords in .env. Use the same folio on all desks. Start at http://127.0.0.1:8080/#/lab?folio=royal-1. Enter the same folio in each console. The status line should update within five seconds. Use Ledger to select a version or export the package. In Reconstructions pin the first reading, select Opposing reading and locate the delta markers.
+Use three browser profiles or separate sessions. Log in as curator, examiner and historian with their corresponding generated passwords in .env. Use the same folio on all desks. Start at http://127.0.0.1:8080/#/folio/royal-1/lab. Enter the same folio in each console. The status line should update within five seconds. Use Journal & Replay to select a version or export the package. On the Reading Table select Challenge with opposing reading and inspect the DIFF markers.
 
 Equivalent commands in PowerShell from a clean folder follow.
 
@@ -59,7 +69,7 @@ In a second clean terminal use the same collection setting.
     node scripts/replay.cjs exports/appeal.json 8
     node scripts/reference.cjs data/ash.json exports/appeal.json 7
 
-Open http://127.0.0.1:3000/#/ledger?folio=appeal&at=7 then choose v8. To run Ash in Docker, stop the first stack with docker compose down, set COLLECTION to ash and use docker compose -p ash up -d --no-build --wait with the same image and a new volume. Use the 8080 BASE_URL and --env-file=.env with the field client. Stop with docker compose -p ash down. Start Flood from a fresh terminal. For a revised input save data/trial.json, set COLLECTION to trial, use a fresh DB_FILE and rebuild the image if running in Docker.
+Open http://127.0.0.1:3000/#/folio/appeal/v/7 then choose v8. To run Ash in Docker, stop the first stack with docker compose down, set COLLECTION to ash and use docker compose -p ash up -d --no-build --wait with the same image and a new volume. Use the 8080 BASE_URL and --env-file=.env with the field client. Stop with docker compose -p ash down. Start Flood from a fresh terminal. For a revised input save data/trial.json, set COLLECTION to trial, use a fresh DB_FILE and rebuild the image if running in Docker.
 
 ## GitHub and Classroom
 

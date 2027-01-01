@@ -14,8 +14,8 @@ launch() {
   BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs || return 1
 }
 docker compose -p palimpsest up -d --wait db
-for migration in ops/schema.sql ops/002.sql; do docker compose -p palimpsest exec -T db psql -v ON_ERROR_STOP=1 -U evidence -d evidence < "$migration"; done
 docker pull "$IMAGE"
+docker compose -p palimpsest run --rm --no-deps east node dist/migrate.js
 if launch "$IMAGE"; then
   printf '%s\n' "$IMAGE" > "$RELEASE_DIR/active"
 else

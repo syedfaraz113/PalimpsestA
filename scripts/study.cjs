@@ -47,7 +47,7 @@ for (const cmd of require(
     for (const k in p) assert.equal(p[k], x[k]);
   }
   if (["open", "record", "revise", "publish"].includes(cmd.action)) {
-    const policy = recommend(state),
+    const policy = recommend(state, { expandDepth: 0 }),
       constant = analyse(state.readings, c.allowance, true);
     const blank = state.readings.map((r) => {
       const readings = state.readings.map((x) =>
